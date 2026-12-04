@@ -1,0 +1,220 @@
+.........FFFFFF.                                                         [100%]
+=================================== FAILURES ===================================
+____ test_connection_needs_new_handshake_and_disconnect_invalidates_target _____
+
+    def test_connection_needs_new_handshake_and_disconnect_invalidates_target():
+>       with TeleopServer(0, "127.0.0.1") as server:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_teleop.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+so101/transport.py:17: in __init__
+    self.socket = socket.socket()
+                  ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_INET: 2>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+../../.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py:233: PermissionError
+_______ test_explicit_save_survives_disconnect_but_not_a_new_connection ________
+
+    def test_explicit_save_survives_disconnect_but_not_a_new_connection():
+>       with TeleopServer(0, "127.0.0.1") as server:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_teleop.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+so101/transport.py:17: in __init__
+    self.socket = socket.socket()
+                  ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_INET: 2>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+../../.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py:233: PermissionError
+__________ test_protocol_rejects_malformed_or_replayed_commands[nan] ___________
+
+bad = 'nan'
+
+    @pytest.mark.parametrize("bad", ["nan", "sequence", "oversized", "array"])
+    def test_protocol_rejects_malformed_or_replayed_commands(bad):
+>       with TeleopServer(0, "127.0.0.1") as server, connect(server) as sock:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_teleop.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+so101/transport.py:17: in __init__
+    self.socket = socket.socket()
+                  ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_INET: 2>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+../../.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py:233: PermissionError
+________ test_protocol_rejects_malformed_or_replayed_commands[sequence] ________
+
+bad = 'sequence'
+
+    @pytest.mark.parametrize("bad", ["nan", "sequence", "oversized", "array"])
+    def test_protocol_rejects_malformed_or_replayed_commands(bad):
+>       with TeleopServer(0, "127.0.0.1") as server, connect(server) as sock:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_teleop.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+so101/transport.py:17: in __init__
+    self.socket = socket.socket()
+                  ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_INET: 2>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+../../.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py:233: PermissionError
+_______ test_protocol_rejects_malformed_or_replayed_commands[oversized] ________
+
+bad = 'oversized'
+
+    @pytest.mark.parametrize("bad", ["nan", "sequence", "oversized", "array"])
+    def test_protocol_rejects_malformed_or_replayed_commands(bad):
+>       with TeleopServer(0, "127.0.0.1") as server, connect(server) as sock:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_teleop.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+so101/transport.py:17: in __init__
+    self.socket = socket.socket()
+                  ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_INET: 2>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+../../.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py:233: PermissionError
+_________ test_protocol_rejects_malformed_or_replayed_commands[array] __________
+
+bad = 'array'
+
+    @pytest.mark.parametrize("bad", ["nan", "sequence", "oversized", "array"])
+    def test_protocol_rejects_malformed_or_replayed_commands(bad):
+>       with TeleopServer(0, "127.0.0.1") as server, connect(server) as sock:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_teleop.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+so101/transport.py:17: in __init__
+    self.socket = socket.socket()
+                  ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_INET: 2>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+../../.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py:233: PermissionError
+=========================== short test summary info ============================
+FAILED tests/test_teleop.py::test_connection_needs_new_handshake_and_disconnect_invalidates_target
+FAILED tests/test_teleop.py::test_explicit_save_survives_disconnect_but_not_a_new_connection
+FAILED tests/test_teleop.py::test_protocol_rejects_malformed_or_replayed_commands[nan]
+FAILED tests/test_teleop.py::test_protocol_rejects_malformed_or_replayed_commands[sequence]
+FAILED tests/test_teleop.py::test_protocol_rejects_malformed_or_replayed_commands[oversized]
+FAILED tests/test_teleop.py::test_protocol_rejects_malformed_or_replayed_commands[array]
+6 failed, 10 passed in 0.32s

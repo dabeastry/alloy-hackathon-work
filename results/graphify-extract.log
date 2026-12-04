@@ -1,0 +1,10 @@
+[graphify extract] scanning /home/bhavi/alloy-hackathon-work/starter
+[graphify extract] --code-only: skipping 10 non-code file(s) (10 docs, 0 papers, 0 images) — no LLM extraction
+[graphify extract] found 19 code, 0 docs, 0 papers, 0 images
+[graphify extract] 3 path(s) ignored by ignore rules (pruned directories count once): '.agents/', '.codex/', 'antioch.yaml'
+[graphify extract] Review ignore rules if source is missing; --no-gitignore bypasses VCS ignore rules only; .graphifyignore and --exclude still apply.
+[graphify extract] 6 file(s) not classified (no supported extension or shebang), skipped: .dockerignore, .gitignore, .python-version, Dockerfile, SO-ARM100-LICENSE, uv.lock
+[graphify extract] AST extraction on 19 code files...
+  AST cache: 0/19 files served from cache (0%); 19 to extract
+  warning: 1 code file(s) yielded no symbols (0.00 MB) — a data file, or source this extractor models no symbols for: pyproject.toml
+[graphify extract] wrote /home/bhavi/alloy-hackathon-work/prep/graphify-out/graph.json — 165 nodes, 340 edges (no clustering)

@@ -1,0 +1,11 @@
+ses-5W8436TQPDBDNDGH9XE1EDD3N0  Session ready
+  project        Alloy hackathon · …dd5331fb
+  revision       rev-a15f796b899e6aa35621bb82d9e58a8e37be9b592d43a3c5bce03c147d0a2661
+  managed by     Antioch
+  activity       in use: 1 run
+  idle timeout   5m 00s
+  services       sim
+  idle services  sim
+  gpu            1x rtx-pro-6000
+  region         us-central
+  created        21:43:29 UTC

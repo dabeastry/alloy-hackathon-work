@@ -1,0 +1,27 @@
+Setting this project up for Codex
+.codex/config.toml                   Written
+.agents/skills/agentic-simulation    Written
+.agents/skills/antioch-platform      Written
+.agents/skills/antioch-research      Written
+.agents/skills/antioch-workflows     Written
+.agents/skills/isaac-lab-3           Written
+.agents/skills/isaac-sim-6           Written
+.agents/skills/ros2                  Written
+.agents/skills/scenario-design       Written
+.agents/skills/.antioch-skills.json  Written
+pyproject.toml                       Updated  package index 'antioch' at https://packages.antioch.com/simple/
+sign-in                              Ok  bhavic338@gmail.com · Alloy Robotics Hackathon
+uv credential                        Stored  a new token named 'Python packages on NASA-Machine', kept in uv's credential store
+Skills added or changed. An agent that is already running has not read them, so read these files now:
+.agents/skills/agentic-simulation/SKILL.md
+.agents/skills/antioch-platform/SKILL.md
+.agents/skills/antioch-research/SKILL.md
+.agents/skills/antioch-workflows/SKILL.md
+.agents/skills/isaac-lab-3/SKILL.md
+.agents/skills/isaac-sim-6/SKILL.md
+.agents/skills/ros2/SKILL.md
+.agents/skills/scenario-design/SKILL.md
+✓ Antioch ready
+Add an extension with `uv run antioch extension add NAME`, which gives your agent its tools and skills too
+Codex reads this project's settings only in a folder you trust: choose "Trust and continue" when it asks
+Start a new agent session in this project to use Antioch's tools and skills

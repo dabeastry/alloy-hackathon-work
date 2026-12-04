@@ -1,13 +1,13 @@
-# Organizer's starter: separate git repo with its own remote
-/starter/
-# Organizer's brief
-/challenge.pdf
-# Raw run output (may contain account and machine details)
-/results/
-# Generated index cache
-/prep/graphify-out/
+# Rebuilt by `uv sync --locked`; contains files over GitHub's 100 MB limit
+.venv/
+# Caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
 # Secrets
 .env
 .env.*
+!.env.example
 *.pem
 *.key
