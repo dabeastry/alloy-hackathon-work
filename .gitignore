@@ -1,0 +1,13 @@
+# Organizer's starter: separate git repo with its own remote
+/starter/
+# Organizer's brief
+/challenge.pdf
+# Raw run output (may contain account and machine details)
+/results/
+# Generated index cache
+/prep/graphify-out/
+# Secrets
+.env
+.env.*
+*.pem
+*.key
