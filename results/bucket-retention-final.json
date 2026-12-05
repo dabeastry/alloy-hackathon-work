@@ -1,0 +1,101 @@
+{
+  "sdk_version": "0.6.21",
+  "engine_digest": null,
+  "service_image_digests": {
+    "sim": "api.preview.antioch.com/antioch-images-builds@sha256:eede90baa29bd065fea0f84e667e344338a79e1c8932461b753e8e727d0752b0"
+  },
+  "dispatch_workspace_id": null,
+  "revision_id": "rev-a15f796b899e6aa35621bb82d9e58a8e37be9b592d43a3c5bce03c147d0a2661",
+  "preparation_id": "prep-c76dae39bcdec2173d76b6b686575d96e9177c157799d4366505870adad744c7",
+  "source_bundle_id": "src-91af7bc0102338193dc04b207fd259bf35676a9730808f6d5e2d3427d85de117",
+  "execution_owner": "platform",
+  "project_tree_digest": null,
+  "scenario_run_id": "834cb9eaf2294356a8947f0b4378587d",
+  "idempotency_key": "2930b70212d14e8496bcca3e9d76dc9d:scenario:0",
+  "rerun_of": null,
+  "tenant_id": "org_HnzN6KJUhcYpReO2",
+  "user_id": "auth0|6b132fdd73a40d5daafbca28",
+  "project_id": "alloy-36c480c3eabb4682a5c37a4fdd5331fb",
+  "invocation_id": "2930b70212d14e8496bcca3e9d76dc9d",
+  "mode": null,
+  "suite_run_id": null,
+  "suite": null,
+  "suite_position": null,
+  "scenario": "bucket_retention",
+  "source_path": "sim/bucket_retention.py",
+  "case_id": null,
+  "service": null,
+  "capture": true,
+  "livestream": false,
+  "tags": [
+    "ball",
+    "validation"
+  ],
+  "params": {
+    "offset_cm": 0.0,
+    "clearance_cm": 6.0
+  },
+  "timeout_us": 120000000,
+  "restart_services": [],
+  "queue_deadline_at": 1796434259022554,
+  "target_session_id": null,
+  "source_synced": false,
+  "session_id": "ses-0H8R8NTVTZB80C4XE3JF731SEN",
+  "session_epoch_at_start": 1,
+  "region": "us-central",
+  "invocation_directory": null,
+  "service_generation": 1,
+  "process_handle": "2c7e20fdfeb8114b891e37d8980688cdf64b44e1ea396243",
+  "dispatch_key": "6f4da0fa45f50e9932986b7f0b95b3989ba3e053a8f68d9446454e5d7dc15263",
+  "exec_request_id": "1945513ab36cc0f6bc7cfd5e94b23b1dde81af13502d363a0c57652026a24a50",
+  "claim_expires_at": null,
+  "exec_requested_at": 1796434384998659,
+  "envelope_sha256": "0bd49e1d469ae27486c86062d03fc011192364b6c9e9a68ebcf6a22193caf70a",
+  "lease_owner": "rome-launch:d1f2f954d4454364956ff1329d53a0bf",
+  "wait_condition": null,
+  "cancel_requested_at": null,
+  "failure_kind": null,
+  "phase": "completed",
+  "outcome": "passed",
+  "results": {
+    "checks": [
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "ball stayed inside for two seconds"
+      }
+    ],
+    "retained": true,
+    "offset_cm": 0.0,
+    "clearance_cm": 6.0,
+    "longest_inside_s": 3.408333333333333
+  },
+  "progress_sequence": 2,
+  "artifacts": {
+    "output": {
+      "filename": "output.log",
+      "content_type": "text/plain; charset=utf-8",
+      "size_bytes": 22625,
+      "sha256": "89ce0268879f357819cecccbeab6aa711c0a5cc4da3b5f63d5fee975675e0bfa",
+      "content_md5": "d+6L5I+d3ak76HvyR5ZWeA==",
+      "description": null
+    },
+    "telemetry": {
+      "filename": "834cb9eaf2294356a8947f0b4378587d.rrd",
+      "content_type": "application/vnd.rerun.rrd",
+      "size_bytes": 4709,
+      "sha256": "8bb5740efee630c8281243536acc376bc9df256ba6dc0a986e1430d924a0b95e",
+      "content_md5": "HNgL3sIUBT1/dvZLbOqiSg==",
+      "description": null
+    }
+  },
+  "artifact_reservations": {},
+  "error": null,
+  "startup_logs": {},
+  "stale_services": [],
+  "queued_at": 1796434020006656,
+  "started_at": 1796434386953762,
+  "completed_at": 1796434403512448,
+  "recorded_at": 1796434403512448,
+  "row_version": 14
+}

@@ -1,0 +1,53 @@
+{
+  "diameter_mm": 40.0,
+  "mass_g": 2.7,
+  "principal_inertia_kg_m2": [
+    7.2e-07,
+    7.2e-07,
+    7.2e-07
+  ],
+  "observation_window_s": 3.0,
+  "stroke_start_s": 0.35,
+  "last_bucket_contact_s": 1.09,
+  "release_time_s": 1.091,
+  "release_velocity_xyz_m_s": [
+    -0.2662582079532687,
+    -3.5825129096309446e-16,
+    -0.2666738350707362
+  ],
+  "release_speed_m_s": 0.37683997613552134,
+  "release_vertical_direction": "downward",
+  "peak_free_flight_speed_m_s": 1.1991278736106104,
+  "peak_free_flight_time_s": 1.183,
+  "free_flight_sample_count": 93,
+  "first_surface_after_bucket": {
+    "contact_time_s": 1.184,
+    "clear_air_steps": 93,
+    "surface_names": [
+      "pedestal"
+    ],
+    "horizontal_displacement_mm": 25.028271547607236
+  },
+  "first_touchdown_s": 1.28,
+  "last_supported_ball_xyz_m": [
+    -0.00982722592151025,
+    -0.00899999999999997,
+    0.16854508276539643
+  ],
+  "first_touchdown_ball_xyz_m": [
+    -0.08072408062208176,
+    -0.00899999999999997,
+    0.019151196727094873
+  ],
+  "first_free_to_touchdown_delta_xy_mm": [
+    -70.63059649261824,
+    0.0
+  ],
+  "first_free_to_touchdown_horizontal_mm": 70.63059649261824,
+  "horizontal_displacement_release_to_touchdown_mm": 70.89685470057151,
+  "horizontal_displacement_start_to_touchdown_mm": 196.39646632953693,
+  "other_contacts_between_bucket_and_floor": [
+    "pedestal",
+    "rim_contact_12"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "seed": 77190133,
+  "placements": 640,
+  "scans": 1280,
+  "detector_sha256": "b19aeaa753bd3fa34004b240c4a36cf1f89641b531d94a48207a2adea9a7dcb2",
+  "range_resolution_mm": 0.25,
+  "results": {
+    "original": {
+      "feature": "arc_5_residual_mm",
+      "threshold_mm": 0.025,
+      "confusion": {
+        "TP": 37,
+        "TN": 943,
+        "FP": 42,
+        "FN": 258
+      },
+      "balanced_accuracy": 0.5413920674524649
+    },
+    "pi_resolution_fit": {
+      "feature": "arc_5_residual_mm",
+      "threshold_mm": 0.25,
+      "confusion": {
+        "TP": 257,
+        "TN": 653,
+        "FP": 332,
+        "FN": 38
+      },
+      "balanced_accuracy": 0.7670653015572572
+    }
+  }
+}

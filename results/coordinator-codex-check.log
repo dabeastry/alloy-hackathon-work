@@ -1,0 +1,18 @@
+Generic run /86a35c8d9374445dbae5ff17a87e77d2
+complete Proposed bench protocol for review
+1. Stage two tray setups (Bench technician)
+Compare the four labelled wooden blocks with the reference photo. Stage two mock setups with a different block omitted in each.
+Evidence: Record the staged labels and verify exactly one omission per setup.
+
+2. Check the tray at mock handoff (Trainee operator)
+Use synthetic overhead views of the setups. Compare each view with the reference photo and flag the missing label before the mock handoff.
+Evidence: For each trial, record the visible labels, flagged label, and elapsed time from first view to flag.
+
+3. Review both trial records (Bench technician)
+Compare each flagged label with the staged omission and check the recorded time.
+Evidence: Accept only if the operator flags the correct missing block in both trials, each in under 30 seconds.
+Stage two tray setups Bench technician
+Check the tray at mock handoff Trainee operator
+Review both trial records Bench technician
+report.md 2136
+mission.mcap 6163

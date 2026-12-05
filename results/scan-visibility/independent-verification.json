@@ -1,0 +1,155 @@
+{
+  "fixtures": [
+    {
+      "case": "centered",
+      "center_beam_hit": "cad_rim",
+      "center_beam_mm": 155.0,
+      "rim_hits": 27,
+      "observed_arc": true,
+      "passed": true
+    },
+    {
+      "case": "raised",
+      "center_beam_hit": null,
+      "center_beam_mm": null,
+      "rim_hits": 0,
+      "observed_arc": false,
+      "passed": true
+    },
+    {
+      "case": "occluded",
+      "center_beam_hit": "screen",
+      "center_beam_mm": 95.0,
+      "rim_hits": 0,
+      "observed_arc": false,
+      "passed": true
+    },
+    {
+      "case": "blind_zone",
+      "center_beam_hit": null,
+      "center_beam_mm": null,
+      "rim_hits": 0,
+      "observed_arc": false,
+      "passed": true
+    },
+    {
+      "case": "round_decoy",
+      "center_beam_hit": "round_can",
+      "center_beam_mm": 155.0,
+      "rim_hits": 0,
+      "observed_arc": true,
+      "passed": true
+    }
+  ],
+  "prediction_audit": {
+    "held_out_cases": 2048,
+    "confusion": {
+      "TP": 415,
+      "TN": 1239,
+      "FP": 316,
+      "FN": 78
+    },
+    "distinct_held_out_centers": 1024,
+    "paired_blind_zone_checks": 2048,
+    "balanced_accuracy": 0.8192847778872054
+  },
+  "raycast_checks": [
+    {
+      "case_id": "held_out-0005-0",
+      "rim_hits": 9,
+      "board_hits": 5,
+      "range_mask_mismatches": 0,
+      "max_range_error_mm": 0.0004976289596889671,
+      "passed": true
+    },
+    {
+      "case_id": "held_out-0002-0",
+      "rim_hits": 0,
+      "board_hits": 5,
+      "range_mask_mismatches": 0,
+      "max_range_error_mm": 0.0004976289596889671,
+      "passed": true
+    },
+    {
+      "case_id": "held_out-0001-0",
+      "rim_hits": 0,
+      "board_hits": 0,
+      "range_mask_mismatches": 0,
+      "max_range_error_mm": 0.0005320910050130578,
+      "passed": true
+    },
+    {
+      "case_id": "held_out-0050-0",
+      "rim_hits": 26,
+      "board_hits": 18,
+      "range_mask_mismatches": 0,
+      "max_range_error_mm": 0.0004976289596889671,
+      "passed": true
+    },
+    {
+      "case_id": "held_out-0017-0",
+      "rim_hits": 0,
+      "board_hits": 2,
+      "range_mask_mismatches": 0,
+      "max_range_error_mm": 0.0005207840100496242,
+      "passed": true
+    },
+    {
+      "case_id": "held_out-0000-0",
+      "rim_hits": 0,
+      "board_hits": 0,
+      "range_mask_mismatches": 0,
+      "max_range_error_mm": 0.0004963781542954848,
+      "passed": true
+    },
+    {
+      "case_id": "held_out-0005-150",
+      "rim_hits": 9,
+      "board_hits": 5,
+      "range_mask_mismatches": 0,
+      "max_range_error_mm": 0.0004858598987880214,
+      "passed": true
+    },
+    {
+      "case_id": "held_out-0002-150",
+      "rim_hits": 0,
+      "board_hits": 1,
+      "range_mask_mismatches": 0,
+      "max_range_error_mm": 0.0002445264008485992,
+      "passed": true
+    },
+    {
+      "case_id": "held_out-0001-150",
+      "rim_hits": 0,
+      "board_hits": 0,
+      "range_mask_mismatches": 0,
+      "max_range_error_mm": 0.0,
+      "passed": true
+    },
+    {
+      "case_id": "held_out-0050-150",
+      "rim_hits": 1,
+      "board_hits": 3,
+      "range_mask_mismatches": 0,
+      "max_range_error_mm": 0.0002722647513166976,
+      "passed": true
+    },
+    {
+      "case_id": "held_out-0017-150",
+      "rim_hits": 0,
+      "board_hits": 2,
+      "range_mask_mismatches": 0,
+      "max_range_error_mm": 0.00047181193374967734,
+      "passed": true
+    },
+    {
+      "case_id": "held_out-0000-150",
+      "rim_hits": 0,
+      "board_hits": 0,
+      "range_mask_mismatches": 0,
+      "max_range_error_mm": 0.000474308598825246,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

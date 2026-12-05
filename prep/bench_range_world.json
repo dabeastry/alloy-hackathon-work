@@ -1,0 +1,16 @@
+{
+  "source": "Team-reported ping-pong ball bench measurements",
+  "servo_start_deg": 132,
+  "servo_target_deg": 50,
+  "command_update_s": 0.005,
+  "distance_reference": "below_release",
+  "distance_endpoint": "first_floor_contact",
+  "exit_start_forward_component": 0.55,
+  "modeled_exit_duration_s": 0.040,
+  "assumed_apex_above_release_m": 0.035,
+  "observations": [
+    {"delay_s": 0.0, "distance_cm": 41.5},
+    {"delay_s": 0.15, "distance_cm": 37.0},
+    {"delay_s": 0.30, "distance_cm": 13.8}
+  ]
+}

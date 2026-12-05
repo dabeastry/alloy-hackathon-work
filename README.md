@@ -1,5 +1,77 @@
 # Alloy hackathon | team handoff
 
+## Pi lidar capture and simulated rim visibility
+
+The physical scripts arrived in commit `953a768` under `rpi/`. The servo script drives both GPIO channels together. The team reports ±45° of base travel. The source contains no separate base-axis calibration. The laptop experiment below measures whether one horizontal scan contains evidence of the rim. Its truth label requires at least three simulated first returns from the 80 mm hoop CAD.
+
+With the updated `rpi/lidar.py` on the Pi, capture ten full turns with the hoop present. Move the hoop out of view and repeat with a fresh filename. Each line contains one complete turn, host timestamps and the original angle, range and quality readings. On the laptop, replay the copied files using Python with NumPy.
+
+```bash
+# Pi
+python3 rpi/lidar.py --capture hoop-present.jsonl --revolutions 10
+python3 rpi/lidar.py --capture hoop-absent.jsonl --revolutions 10
+# Laptop
+python3 prep/train_rim_visibility.py replay results/scan-visibility/detector.json hoop-present.jsonl
+python3 prep/train_rim_visibility.py replay results/scan-visibility/detector.json hoop-absent.jsonl
+```
+
+Eight MuJoCo workers generated 2,048 distinct placements, each scanned with two blind-zone assumptions. We fitted the scan classifier on 1,024 placements and evaluated on 1,024 separate placements. Rounding the model's input to the Pi packet format exposed a large accuracy loss. Fitting on data rounded the same way restored sensitivity, with false positives on lookalike geometry. A horizontal scan can miss an elevated or occluded rim entirely. The reported rates depend on the simulated distribution.
+
+```bash
+OPENBLAS_NUM_THREADS=1 uv run --no-project --with mujoco==3.17.0 python prep/scan_visibility.py --per-split 1024 --workers 8
+python3 prep/train_rim_visibility.py fit results/scan-visibility/bench-cases.jsonl results/scan-visibility
+uv run --no-project --with mujoco==3.17.0 python prep/verify_scan_visibility.py
+```
+
+On a fresh 640-placement challenge at quarter-millimetre resolution, the revised fit recognized 257/295 positive scans and gave 332 false alarms in 985 negative scans. Real Pi performance awaits capture. [Fresh independent challenge](results/scan-visibility/fresh-summary.json)
+
+[Scan results](results/scan-visibility/bench-summary.json) · [Fitted visibility checks](results/scan-visibility/detector.json) · [Independent verification](results/scan-visibility/independent-verification.json)
+
+## Bench-calibrated ping-pong ball flight
+
+Open the local MuJoCo viewer from the repository root.
+
+```bash
+uv run --no-project --with mujoco==3.17.0 python prep/view_middle_finger.py --delay-factor 0.15
+```
+
+Press **1**, **2** or **3** to switch trials, **Space** to pause and **R** to replay. Add `--check` to measure first floor contact headlessly.
+
+| Key | Command delay | Team tape measurement | MuJoCo first floor touch |
+|---|---:|---:|---:|
+| 1 | 0 s | 41.5 cm | 41.40 cm |
+| 2 | 0.15 s | 37.0 cm | 37.01 cm |
+| 3 | 0.30 s | 13.8 cm | 13.80 cm |
+
+The tape starts directly below release. The reported settings command the servos from 132° to 50°. At zero delay the command changes immediately and the simulated joints still take time to move. Range mode carries the ball in the seat, then moves it out through the CAD opening over 40 ms during the finger swing. As the trailing edge clears the lip, MuJoCo takes over free flight with matching velocity. The headless check measures clearance against the cup wall at every millisecond of the exit and flight up to the first floor contact. The hoop sits outside the measurement lane. The exit timing, pose and 3.5 cm rise above release are modeling assumptions. Side-on footage would let us check both and measure release speed. The three landing marks are calibration data.
+
+[World parameters and measured ranges](prep/bench_range_world.json) · [Replay](results/hoop-cad/range-fit/replay.gif) · [First-contact results](results/hoop-cad/range-fit/)
+
+## Mounted bucket and 80 mm hoop
+
+Open the local MuJoCo GUI from the repository root with `uv run --no-project --with mujoco==3.17.0 python prep/view_middle_finger.py --hoop 80`. Press **R** to reset or **Space** to pause. The bucket-bearing middle finger starts at the modeled fully bent pose, holds a free 40 mm, 2.7 g ball, then extends to vertical. The other four fingers stay upright. The bucket and 80 mm hoop use the team's CAD. The overlay shows instantaneous simulated ball speed. The local simulated lidar uses an assumed scan height of 35 mm and sits 50 mm from the base.
+
+In the recorded run the ball stayed seated until the stroke. At its final separation from the bucket its speed was 0.377 m/s with a downward vertical component. It contacted the pedestal and rim before reaching the floor. The real release still needs a side-on recording. [Replay](results/hoop-cad/loaded/replay.gif) · [Flight measurements](results/hoop-cad/loaded/flight.json) · [Per-step samples](results/hoop-cad/loaded/samples.csv)
+
+For each hardware trial, film side-on with a fixed camera, include a ruler in the flight plane and record the original capture FPS. Measure horizontally from directly below release to first floor touch and note any intervening contacts. Example for a 240 fps recording with a 100 mm reference:
+
+```bash
+/usr/bin/python3 prep/measure_bench_clip.py trial-01.mp4 --capture-fps 240 --scale-mm 100 --output results/bench/trial-01.json
+/usr/bin/python3 prep/measure_bench_clip.py summary results/bench/trial-*.json
+```
+
+Add `--landing-distance-mm` and your measured distance to the first command. Click the ruler endpoints, then the ball centre in consecutive free-flight frames immediately after separation. The estimate covers motion in the camera plane. The summary reports the fastest observed trial and sample count.
+
+## Current demo · tabletop hoop
+
+Run the new physics scene from `starter/` with `uv run --locked antioch scenario run hoop_throw --no-stream --detach`. It compares two fixed release speeds and exports the measured ball paths and a 360° planar scan. From the repo root, run `./prep/finish_hoop_run.sh RUN_ID` to follow that job and build its replay. The release is modeled as the ball’s initial velocity. The scan is generated in Isaac Sim. The Pi and physical actuator are separate integration work.
+
+[Verified Antioch replay](results/hoop-6ae42976ee3b4fc98142e268b1be78d3/replay.gif) · [Local MuJoCo preview](results/hoop-local-preview/replay.gif) · [Antioch scenario](starter/sim/hoop_throw.py) · [Latest checks](WORKLOG.md)
+
+## Earlier experiment coordinator
+
+**Run the prototype:** from this directory, run `python3 -m coordinator.server --codex --antioch` and open http://127.0.0.1:8765. Try a non-clinical mock tray idea or the soft-ball bench experiment. [Framework guide](coordinator/README.md)
+
 **My recommendation:** choose the highest-weight judging criterion we can demonstrate with a complete physical task. Write down what a judge should see and what measurement would prove it. If the task is placing an object, for example, define success as the released object remaining inside the target after the gripper retreats. Touching the object can help diagnose a run, but it earns no placement credit. The official brief determines what we actually build.
 
 ## What I need from you when the prompt drops
@@ -41,4 +113,4 @@ The first command checks the locked starter, runs local tests and verifies our s
 | Tool versions, graph rebuild and browser setup | [Tools](prep/TOOLS.md) |
 | Verified cloud evidence for setup | [Falling-cube result](results/smoke-final.json) |
 
-**Current position:** the [partial kickoff brief](brief/KICKOFF.md) is in. It welcomes unconventional ideas and asks for one finished thing. See the [five candidate projects](prep/KICKOFF-IDEAS.md). The full rubric and team choice are pending. The public submission cutoff is 18:30 Sydney time.
+**Current position:** the team prioritizes the [ball-to-bucket project and six assignments](projectsummary.md). The cup hold is a second task after the ball loop and evidence are complete. Target submission 18:15 Sydney, official cutoff 18:30.

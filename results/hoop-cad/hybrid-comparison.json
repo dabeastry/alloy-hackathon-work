@@ -1,0 +1,147 @@
+{
+  "flat_palm_solid": {
+    "diameter_mm": 40.0,
+    "mass_g": 2.7,
+    "principal_inertia_kg_m2": [
+      4.32e-07,
+      4.32e-07,
+      4.32e-07
+    ],
+    "observation_window_s": 3.0,
+    "last_bucket_contact_s": 1.408,
+    "first_surface_after_bucket": {
+      "contact_time_s": 1.409,
+      "clear_air_steps": 0,
+      "surface_names": [
+        "palm_box"
+      ],
+      "horizontal_displacement_mm": 0.009154944943523535
+    },
+    "first_touchdown_s": null,
+    "last_supported_ball_xyz_m": [
+      -0.02540751540954468,
+      -0.008999999999998209,
+      0.11844347070960595
+    ],
+    "first_touchdown_ball_xyz_m": null,
+    "horizontal_displacement_release_to_touchdown_mm": null,
+    "horizontal_displacement_start_to_touchdown_mm": null,
+    "other_contacts_between_bucket_and_floor": [
+      "palm_box"
+    ]
+  },
+  "flat_palm_hollow": {
+    "diameter_mm": 40.0,
+    "mass_g": 2.7,
+    "principal_inertia_kg_m2": [
+      7.2e-07,
+      7.2e-07,
+      7.2e-07
+    ],
+    "observation_window_s": 3.0,
+    "last_bucket_contact_s": 0.435,
+    "first_surface_after_bucket": {
+      "contact_time_s": 0.436,
+      "clear_air_steps": 0,
+      "surface_names": [
+        "palm_box"
+      ],
+      "horizontal_displacement_mm": 0.5885691661581347
+    },
+    "first_touchdown_s": 0.645,
+    "last_supported_ball_xyz_m": [
+      -0.010513966051093426,
+      -0.009000000000000489,
+      0.11833038620781146
+    ],
+    "first_touchdown_ball_xyz_m": [
+      -0.10269404090188906,
+      -0.009000000000000041,
+      0.019298348348704364
+    ],
+    "horizontal_displacement_release_to_touchdown_mm": 92.18007485079565,
+    "horizontal_displacement_start_to_touchdown_mm": 226.31390005670414,
+    "other_contacts_between_bucket_and_floor": [
+      "palm_box"
+    ]
+  },
+  "inspire_hybrid_solid": {
+    "diameter_mm": 40.0,
+    "mass_g": 2.7,
+    "principal_inertia_kg_m2": [
+      4.32e-07,
+      4.32e-07,
+      4.32e-07
+    ],
+    "observation_window_s": 3.0,
+    "last_bucket_contact_s": 1.483,
+    "first_surface_after_bucket": {
+      "contact_time_s": 1.484,
+      "clear_air_steps": 0,
+      "surface_names": [
+        "inspire_palm",
+        "inspire_r_base_link"
+      ],
+      "horizontal_displacement_mm": 0.13060849429469265
+    },
+    "first_touchdown_s": 1.767,
+    "last_supported_ball_xyz_m": [
+      -0.013942434466748768,
+      -0.019469747277670334,
+      0.12829287789075045
+    ],
+    "first_touchdown_ball_xyz_m": [
+      -0.01305972032081274,
+      -0.1182754517223248,
+      0.01942285900114102
+    ],
+    "horizontal_displacement_release_to_touchdown_mm": 98.80964737852194,
+    "horizontal_displacement_start_to_touchdown_mm": 174.99266211688018,
+    "other_contacts_between_bucket_and_floor": [
+      "inspire_palm",
+      "inspire_r_base_link",
+      "thumb_proximal_shell"
+    ]
+  },
+  "inspire_hybrid_hollow": {
+    "diameter_mm": 40.0,
+    "mass_g": 2.7,
+    "principal_inertia_kg_m2": [
+      7.2e-07,
+      7.2e-07,
+      7.2e-07
+    ],
+    "observation_window_s": 3.0,
+    "last_bucket_contact_s": 0.432,
+    "first_surface_after_bucket": {
+      "contact_time_s": 0.433,
+      "clear_air_steps": 0,
+      "surface_names": [
+        "inspire_palm"
+      ],
+      "horizontal_displacement_mm": 0.7440378111680416
+    },
+    "first_touchdown_s": 0.805,
+    "last_supported_ball_xyz_m": [
+      0.001694468966534636,
+      -0.008999999999999278,
+      0.1282819355418048
+    ],
+    "first_touchdown_ball_xyz_m": [
+      -0.10367011847530971,
+      -0.08755002768888505,
+      0.019914812035103247
+    ],
+    "horizontal_displacement_release_to_touchdown_mm": 131.42223227717136,
+    "horizontal_displacement_start_to_touchdown_mm": 240.48043741857097,
+    "other_contacts_between_bucket_and_floor": [
+      "inspire_palm",
+      "inspire_r_base_link",
+      "rim_contact_0",
+      "rim_contact_1",
+      "rim_contact_45",
+      "rim_contact_46",
+      "rim_contact_47"
+    ]
+  }
+}

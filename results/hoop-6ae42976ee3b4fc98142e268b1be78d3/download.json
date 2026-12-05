@@ -1,0 +1,34 @@
+{
+  "scenario_run_id": "6ae42976ee3b4fc98142e268b1be78d3",
+  "destination": "../results/hoop-6ae42976ee3b4fc98142e268b1be78d3",
+  "files": [
+    {
+      "artifact": "output",
+      "path": "../results/hoop-6ae42976ee3b4fc98142e268b1be78d3/output.log",
+      "size_bytes": 22625,
+      "sha256": "0a6c9140b44c409b1d132fe53c6b52b70a20562fa42e4bf5e6fb609e347d992c",
+      "replaced_size_bytes": null
+    },
+    {
+      "artifact": "scan.json",
+      "path": "../results/hoop-6ae42976ee3b4fc98142e268b1be78d3/scan.json",
+      "size_bytes": 2292,
+      "sha256": "547b29fb664e2db0bc3f2cd367c41b9f045f95fe39af5c819d3ac9ef509cff8c",
+      "replaced_size_bytes": null
+    },
+    {
+      "artifact": "telemetry",
+      "path": "../results/hoop-6ae42976ee3b4fc98142e268b1be78d3/telemetry.rrd",
+      "size_bytes": 4709,
+      "sha256": "23f453fc37f1382a41c4068a60236a5e5f4b2ae67f07167d4d6237def8f42275",
+      "replaced_size_bytes": null
+    },
+    {
+      "artifact": "trajectory.json",
+      "path": "../results/hoop-6ae42976ee3b4fc98142e268b1be78d3/trajectory.json",
+      "size_bytes": 10384,
+      "sha256": "11c6071a5dfffd32306177c06ca82ee0c661e26422edef7551224711d6416f49",
+      "replaced_size_bytes": null
+    }
+  ]
+}

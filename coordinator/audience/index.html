@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102925">
+<title>Experiment feed · Alloy hackathon</title>
+<style>
+:root{color-scheme:dark;--bg:#102925;--ink:#f2f5e8;--muted:#b1c3b6;--mint:#bafa8c;--line:#416057;--sand:#ffd28b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 80% -10%,#214639,transparent 52%),var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.45}
+header,main{width:min(100% - 36px,760px);margin-inline:auto}
+header{min-height:64px;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--line);font-weight:650;letter-spacing:-.02em}
+.mark{width:21px;height:21px;border:2px solid var(--mint);border-radius:50%;box-shadow:inset 0 0 0 4px var(--bg);background:var(--mint)}
+main{padding:clamp(34px,7vw,68px) 0 72px}
+.tags{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:20px}
+.tag{display:inline-flex;align-items:center;gap:.5em;border:1px solid var(--line);border-radius:25px;padding:5px 10px;color:var(--muted);font:600 .78rem/1.4 ui-monospace,monospace}
+#signal::before{content:"";width:.55em;height:.55em;border-radius:50%;background:currentColor}
+.tag.live{color:var(--mint)}.tag.issue{color:var(--sand)}
+#mode{background:var(--sand);border-color:var(--sand);color:#372508;text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:clamp(2.4rem,6.8vw,4.8rem);line-height:1.04;letter-spacing:-.055em;margin:0 0 26px;overflow-wrap:anywhere;max-width:20ch}
+.stage{margin:0 0 12px;padding:14px 16px;background:#203e34;border-inline-start:3px solid var(--mint);font-size:clamp(1.1rem,3vw,1.4rem);overflow-wrap:anywhere}
+.stage small{display:block;color:var(--muted);font:600 .74rem/1.5 ui-monospace,monospace;letter-spacing:.03em;margin-bottom:2px}
+#updated{margin:0;color:var(--muted);font-size:.87rem}h2{font-size:1.18rem;letter-spacing:-.02em;margin:36px 0 8px}
+ol{margin:0;padding:0;list-style:none}
+li{display:grid;grid-template-columns:7ch 1fr;gap:15px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+li time{font:normal .83rem/1.4 ui-monospace,monospace;color:var(--muted)}#note{margin:24px 0 0;color:var(--sand)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><span class="mark" aria-hidden="true"></span>Alloy hackathon · Experiment feed</header>
+<main>
+<div class="tags"><span id="signal" class="tag" role="status">Connecting</span><span id="mode" class="tag" hidden>Rehearsal</span></div>
+<h1 id="title">Waiting for the demo</h1>
+<section id="current" hidden><p class="stage"><small>Current stage</small><span id="stage"></span></p><p id="updated"></p></section>
+<p id="note" role="status" hidden></p>
+<section id="log" hidden><h2>Run timeline</h2><ol id="events"></ol></section>
+<noscript>Enable JavaScript to follow the live feed.</noscript>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const clock = new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+const setText = (id, value) => { if ($(id).textContent !== value) $(id).textContent = value; };
+let snapshot = null;
+let renderedEvents = '';
+let polling = false;
+function render(offline) {
+  const active = snapshot?.active === true;
+  const stamp = Date.parse(snapshot?.updated_at);
+  const stale = active && (!Number.isFinite(stamp) || Date.now()-stamp > 90000);
+  const rehearsal = active && snapshot.source === 'rehearsal';
+  const signal = offline ? 'Disconnected' : stale ? 'Last update' : active ? (rehearsal ? 'Connected' : 'Live') : 'Waiting';
+  setText('signal',signal);
+  $('signal').className = 'tag ' + (offline || stale ? 'issue' : active ? 'live' : '');
+  $('mode').hidden = !rehearsal;
+  setText('title',active ? snapshot.title : 'Waiting for the demo');
+  $('current').hidden = !active;
+  setText('stage',active ? snapshot.stage : '');
+  setText('updated',active && Number.isFinite(stamp) ? 'Updated ' + clock.format(stamp) + ' · your local time' : '');
+  const note = offline ? 'The feed is unreachable. Reconnecting automatically.' : stale ? 'Waiting for a fresh update from the demo laptop.' : '';
+  setText('note',note);
+  $('note').hidden = !note;
+  const entries = active && Array.isArray(snapshot.events) ? snapshot.events : [];
+  $('log').hidden = !entries.length;
+  const key = JSON.stringify(entries);
+  if (key === renderedEvents) return;
+  const items = [];
+  for (const entry of entries) {
+    if (typeof entry?.label !== 'string') continue;
+    const row = document.createElement('li');
+    const time = document.createElement('time');
+    const date = Date.parse(entry.time);
+    if (Number.isFinite(date)) {time.dateTime = new Date(date).toISOString(); time.textContent = clock.format(date);}
+    const label = document.createElement('span');
+    label.textContent = entry.label;
+    row.append(time,label);
+    items.push(row);
+  }
+  $('events').replaceChildren(...items);
+  renderedEvents = key;
+}
+async function update() {
+  if (polling || document.hidden) return;
+  polling = true;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(),3500);
+  try {
+    const response = await fetch('/api/live',{cache:'no-store',signal:controller.signal});
+    if (!response.ok) throw new Error('Feed unavailable');
+    const data = await response.json();
+    if (typeof data?.active !== 'boolean' || (data.active &&
+      (typeof data.title !== 'string' || typeof data.stage !== 'string' || !['live','rehearsal'].includes(data.source)))) {
+      throw new Error('Invalid feed');
+    }
+    snapshot = data;
+    render(false);
+  } catch {render(true);}
+  finally {clearTimeout(timeout);polling=false;}
+}
+update();
+setInterval(update,4000);
+document.addEventListener('visibilitychange',update);
+window.addEventListener('online',update);
+</script>
+</body>
+</html>

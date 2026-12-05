@@ -1,0 +1,37 @@
+{
+  "initial_finger_up_axis_z": {
+    "thumb": 1.0,
+    "index": 1.0,
+    "middle": 0.669131,
+    "ring": 1.0,
+    "little": 1.0
+  },
+  "middle_tip_start_low_end_mm": [
+    118.7,
+    103.1,
+    170.0
+  ],
+  "final_middle_joint_deg": [
+    -0.2,
+    -0.45,
+    -0.4
+  ],
+  "ball_diameter_mm": 40.0,
+  "ball_mass_g": 2.7,
+  "ball_inertia_kg_m2": [
+    7.2e-07,
+    7.2e-07,
+    7.2e-07
+  ],
+  "bucket_contact": true,
+  "bucket_contact_before_gesture": true,
+  "initial_pivot_to_ball_mm": 98.44,
+  "settled_pivot_to_ball_mm": 98.55161717866483,
+  "settled_distance_from_seat_mm": 0.261985594900193,
+  "separation_confirmed_s": 1.1009999999999895,
+  "ball_released": true,
+  "ball_rise_m": 0.035612567605578654,
+  "other_finger_motion_m": 0.0,
+  "ball_center_crossed_inside_rim": true,
+  "hoop_scored": false
+}

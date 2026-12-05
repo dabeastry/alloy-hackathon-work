@@ -1,0 +1,524 @@
+{
+  "runs": [
+    {
+      "scenario": "bench_flight_batch",
+      "path": "sim/bench_flight_batch.py",
+      "case": null,
+      "params": {},
+      "tags": [
+        "bench-replay"
+      ],
+      "service": null,
+      "profile": null,
+      "capture": true,
+      "restart_services": [],
+      "timeout_s": null,
+      "stream": false,
+      "source_digest": "71357bb0f8e91a7949021dbcab8785143cabbd64c5995fed057f1f2ffee0fa86"
+    }
+  ],
+  "repeats_removed": 0,
+  "definitions": [
+    {
+      "name": "bench_flight_batch",
+      "description": null,
+      "tags": [
+        "bench-replay"
+      ],
+      "source_path": "sim/bench_flight_batch.py",
+      "params": [],
+      "cases": []
+    },
+    {
+      "name": "bucket_retention",
+      "description": null,
+      "tags": [
+        "ball",
+        "validation"
+      ],
+      "source_path": "sim/bucket_retention.py",
+      "params": [
+        {
+          "name": "offset_cm",
+          "type": "float",
+          "default": 0.0,
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        },
+        {
+          "name": "clearance_cm",
+          "type": "float",
+          "default": 6.0,
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        }
+      ],
+      "cases": []
+    },
+    {
+      "name": "hand_load_check",
+      "description": null,
+      "tags": [
+        "hand",
+        "validation"
+      ],
+      "source_path": "sim/hand.py",
+      "params": [],
+      "cases": []
+    },
+    {
+      "name": "hand_index_motion_check",
+      "description": null,
+      "tags": [
+        "hand",
+        "validation"
+      ],
+      "source_path": "sim/hand.py",
+      "params": [],
+      "cases": []
+    },
+    {
+      "name": "hand_index_live_view",
+      "description": "Repeat the index finger motion for two minutes in Mission Control.",
+      "tags": [
+        "hand",
+        "viewer"
+      ],
+      "source_path": "sim/hand.py",
+      "params": [],
+      "cases": []
+    },
+    {
+      "name": "hand_ball_hold",
+      "description": "Drop a free ball into the curled fingers of the fixed-base Allegro Hand.",
+      "tags": [
+        "hand",
+        "validation"
+      ],
+      "source_path": "sim/hand.py",
+      "params": [
+        {
+          "name": "live_view",
+          "type": "bool",
+          "default": false,
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        }
+      ],
+      "cases": []
+    },
+    {
+      "name": "hand_ball_curl",
+      "description": "Catch a falling ball in the upturned palm, then curl and uncurl the fingers.",
+      "tags": [
+        "hand",
+        "validation"
+      ],
+      "source_path": "sim/hand.py",
+      "params": [
+        {
+          "name": "live_view",
+          "type": "bool",
+          "default": false,
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        }
+      ],
+      "cases": []
+    },
+    {
+      "name": "hoop_throw",
+      "description": null,
+      "tags": [
+        "hoop"
+      ],
+      "source_path": "sim/hoop_throw.py",
+      "params": [],
+      "cases": []
+    },
+    {
+      "name": "inspire_middle_live",
+      "description": "Show the middle finger and its attachment in the selected pose.",
+      "tags": [
+        "hand",
+        "inspire",
+        "viewer"
+      ],
+      "source_path": "sim/inspire_hand.py",
+      "params": [
+        {
+          "name": "view_seconds",
+          "type": "int",
+          "default": 300,
+          "choices": null,
+          "ge": 10.0,
+          "le": 600.0,
+          "description": null
+        },
+        {
+          "name": "attach_stl",
+          "type": "bool",
+          "default": true,
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        },
+        {
+          "name": "curl_finger",
+          "type": "bool",
+          "default": true,
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        },
+        {
+          "name": "cup_up",
+          "type": "bool",
+          "default": false,
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        }
+      ],
+      "cases": []
+    },
+    {
+      "name": "so101_replay",
+      "description": "Replay applied commands and export measured state for sim-to-real comparison.",
+      "tags": [
+        "so101",
+        "replay"
+      ],
+      "source_path": "sim/replay.py",
+      "params": [
+        {
+          "name": "recording",
+          "type": "str",
+          "default": "session.jsonl",
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": "Recording in the remote project"
+        },
+        {
+          "name": "robot_asset",
+          "type": "str",
+          "default": "robots/so101-follower",
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        },
+        {
+          "name": "robot_version",
+          "type": "str",
+          "default": "v2",
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        },
+        {
+          "name": "tail_seconds",
+          "type": "float",
+          "default": 0.25,
+          "choices": null,
+          "ge": 0.0,
+          "le": 5.0,
+          "description": "Hold last command after capture ends"
+        }
+      ],
+      "cases": []
+    },
+    {
+      "name": "so101_model_check",
+      "description": null,
+      "tags": [
+        "so101",
+        "validation"
+      ],
+      "source_path": "sim/robot_check.py",
+      "params": [
+        {
+          "name": "robot_asset",
+          "type": "str",
+          "default": "robots/so101-follower",
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        },
+        {
+          "name": "robot_version",
+          "type": "str",
+          "default": "v2",
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        }
+      ],
+      "cases": []
+    },
+    {
+      "name": "scan_batch",
+      "description": null,
+      "tags": [
+        "lidar",
+        "visibility"
+      ],
+      "source_path": "sim/scan_batch.py",
+      "params": [
+        {
+          "name": "shard",
+          "type": "int",
+          "default": 0,
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        }
+      ],
+      "cases": []
+    },
+    {
+      "name": "falling_cube",
+      "description": null,
+      "tags": [
+        "smoke"
+      ],
+      "source_path": "sim/smoke.py",
+      "params": [],
+      "cases": []
+    },
+    {
+      "name": "so101_live_teleop",
+      "description": null,
+      "tags": [
+        "so101",
+        "teleop"
+      ],
+      "source_path": "sim/teleop.py",
+      "params": [
+        {
+          "name": "robot_asset",
+          "type": "str",
+          "default": "robots/so101-follower",
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        },
+        {
+          "name": "robot_version",
+          "type": "str",
+          "default": "v2",
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        },
+        {
+          "name": "listen_port",
+          "type": "int",
+          "default": 56321,
+          "choices": null,
+          "ge": 1024.0,
+          "le": 65535.0,
+          "description": null
+        },
+        {
+          "name": "max_seconds",
+          "type": "float",
+          "default": 600.0,
+          "choices": null,
+          "ge": 5.0,
+          "le": 3600.0,
+          "description": null
+        },
+        {
+          "name": "stale_seconds",
+          "type": "float",
+          "default": 0.5,
+          "choices": null,
+          "ge": 0.1,
+          "le": 2.0,
+          "description": null
+        },
+        {
+          "name": "seed",
+          "type": "int",
+          "default": 7,
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        }
+      ],
+      "cases": []
+    },
+    {
+      "name": "so101_workcell_check",
+      "description": null,
+      "tags": [
+        "workcell",
+        "validation"
+      ],
+      "source_path": "sim/workcell_check.py",
+      "params": [
+        {
+          "name": "version",
+          "type": "str",
+          "default": "1.0.1",
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        }
+      ],
+      "cases": []
+    },
+    {
+      "name": "uhand_convert",
+      "description": null,
+      "tags": [
+        "uhand"
+      ],
+      "source_path": "sim/uhand/convert.py",
+      "params": [],
+      "cases": []
+    },
+    {
+      "name": "uhand_replay",
+      "description": null,
+      "tags": [
+        "uhand",
+        "replay"
+      ],
+      "source_path": "sim/uhand/replay_scenario.py",
+      "params": [
+        {
+          "name": "replay_json",
+          "type": "str",
+          "default": "{\"run_name\":\"three-finger-lift\",\"command_trace\":[{\"t\":0,\"angles\":[0,0,0,0,0,0]},{\"t\":0.2,\"angles\":[45,55,50,0,0,0]},{\"t\":1.2,\"angles\":[45,55,50,0,0,0]}],\"fault\":{\"name\":\"none\",\"params\":{}},\"hand_params_override\":{},\"seed\":1,\"record_video\":false}",
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        },
+        {
+          "name": "check_lift",
+          "type": "bool",
+          "default": false,
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        }
+      ],
+      "cases": []
+    },
+    {
+      "name": "uhand_demo",
+      "description": "Detect a marker mismatch and run diagnostic tests on one live hand instance.",
+      "tags": [
+        "uhand",
+        "demo"
+      ],
+      "source_path": "sim/uhand/demo_loop.py",
+      "params": [
+        {
+          "name": "hidden_fault_json",
+          "type": "str",
+          "default": "{\"name\":\"blocked_finger\",\"params\":{\"finger\":\"index\",\"stop_angle\":18}}",
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        },
+        {
+          "name": "seed",
+          "type": "int",
+          "default": 1,
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        },
+        {
+          "name": "capture_image",
+          "type": "bool",
+          "default": true,
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        }
+      ],
+      "cases": []
+    },
+    {
+      "name": "uhand_live_view",
+      "description": "Watch the green index marker lag the thumb and middle during each lift.",
+      "tags": [
+        "uhand",
+        "viewer"
+      ],
+      "source_path": "sim/uhand/live_view.py",
+      "params": [
+        {
+          "name": "blocked",
+          "type": "bool",
+          "default": true,
+          "choices": null,
+          "ge": null,
+          "le": null,
+          "description": null
+        },
+        {
+          "name": "view_seconds",
+          "type": "int",
+          "default": 150,
+          "choices": null,
+          "ge": 10.0,
+          "le": 300.0,
+          "description": null
+        }
+      ],
+      "cases": []
+    },
+    {
+      "name": "middle_ball_view",
+      "description": null,
+      "tags": [
+        "uhand",
+        "viewer",
+        "hoop"
+      ],
+      "source_path": "sim/uhand/middle_ball_view.py",
+      "params": [
+        {
+          "name": "view_seconds",
+          "type": "int",
+          "default": 120,
+          "choices": null,
+          "ge": 4.0,
+          "le": 300.0,
+          "description": null
+        }
+      ],
+      "cases": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "bucket_contact": true,
+  "bucket_contact_before_gesture": true,
+  "initial_pivot_to_ball_mm": 92.0,
+  "settled_pivot_to_ball_mm": 93.38698322636013,
+  "settled_distance_from_seat_mm": 0.12935898892656847,
+  "separation_confirmed_s": 1.4189999999999545,
+  "ball_released": true,
+  "ball_rise_m": 0.042846317864165345,
+  "other_finger_motion_m": 0.0,
+  "hoop_scored": false
+}

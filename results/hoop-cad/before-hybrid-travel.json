@@ -1,0 +1,31 @@
+{
+  "diameter_mm": 40.0,
+  "mass_g": 2.7,
+  "principal_inertia_kg_m2": [
+    4.32e-07,
+    4.32e-07,
+    4.32e-07
+  ],
+  "observation_window_s": 3.0,
+  "last_bucket_contact_s": 1.408,
+  "first_surface_after_bucket": {
+    "contact_time_s": 1.409,
+    "clear_air_steps": 0,
+    "surface_names": [
+      "palm_box"
+    ],
+    "horizontal_displacement_mm": 0.009154944943523535
+  },
+  "first_touchdown_s": null,
+  "last_supported_ball_xyz_m": [
+    -0.02540751540954468,
+    -0.008999999999998209,
+    0.11844347070960595
+  ],
+  "first_touchdown_ball_xyz_m": null,
+  "horizontal_displacement_release_to_touchdown_mm": null,
+  "horizontal_displacement_start_to_touchdown_mm": null,
+  "other_contacts_between_bucket_and_floor": [
+    "palm_box"
+  ]
+}

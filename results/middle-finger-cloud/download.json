@@ -1,0 +1,20 @@
+{
+  "scenario_run_id": "4df5b4d1f4104452adab20980dac6fd7",
+  "destination": "../results/middle-finger-cloud",
+  "files": [
+    {
+      "artifact": "output",
+      "path": "../results/middle-finger-cloud/output.log",
+      "size_bytes": 37200,
+      "sha256": "35ae77732b613a85b9940bfc671ed5810fdb82682015b92890035aae2a571e56",
+      "replaced_size_bytes": null
+    },
+    {
+      "artifact": "telemetry",
+      "path": "../results/middle-finger-cloud/telemetry.rrd",
+      "size_bytes": 4703,
+      "sha256": "afe7bfeeacb1241a4f006d7843a4b09a692f702b9c3784e2ed2b7a05aa43ac2b",
+      "replaced_size_bytes": null
+    }
+  ]
+}

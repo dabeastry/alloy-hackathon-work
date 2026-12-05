@@ -1,0 +1,8 @@
+PASS complete turns, marker ownership, timed metadata, zero returns and packet fields
+PASS clobber protection before serial I/O
+PASS earlier completed rows preserved, trailing partial dropped after timeout
+PASS corrupt packet, no falsely completed row
+PASS bad device header
+PASS default throttled console
+PASS CLI requires file for counted capture
+PASS CLI checks count

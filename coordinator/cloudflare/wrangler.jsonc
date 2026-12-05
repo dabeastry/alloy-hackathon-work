@@ -1,0 +1,10 @@
+{
+  "name": "alloy-bench-live-79c4",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-07-29",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "../audience", "binding": "ASSETS" },
+  "durable_objects": { "bindings": [{ "name": "AUDIENCE", "class_name": "Audience" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Audience"] }]
+}

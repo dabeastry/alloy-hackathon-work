@@ -1,0 +1,23 @@
+{
+  "model": "empirical range reconstruction, local MuJoCo",
+  "command_delay_s": 0.3,
+  "reference": "below_release",
+  "endpoint": "first floor contact",
+  "hardware_distance_cm": 13.8,
+  "release_xyz_m": [
+    0.04274627815701532,
+    -0.009,
+    0.1984882621837956
+  ],
+  "landing_xyz_m": [
+    -0.09520763271775304,
+    -0.009,
+    0.018763128415479852
+  ],
+  "simulated_distance_cm": 13.795391087476835,
+  "error_cm": -0.0046089125231656425,
+  "within_2mm": true,
+  "min_wall_clearance_mm": 0.2810337213401022,
+  "release_velocity_change_over_1_step_m_s": 0.004547505362589802,
+  "clean_exit": true
+}

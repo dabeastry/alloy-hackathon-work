@@ -1,0 +1,41 @@
+{
+  "diameter_mm": 40.0,
+  "mass_g": 2.7,
+  "principal_inertia_kg_m2": [
+    7.2e-07,
+    7.2e-07,
+    7.2e-07
+  ],
+  "observation_window_s": 3.0,
+  "last_bucket_contact_s": 0.432,
+  "first_surface_after_bucket": {
+    "contact_time_s": 0.433,
+    "clear_air_steps": 0,
+    "surface_names": [
+      "inspire_palm"
+    ],
+    "horizontal_displacement_mm": 0.7440378111680416
+  },
+  "first_touchdown_s": 0.805,
+  "last_supported_ball_xyz_m": [
+    0.001694468966534636,
+    -0.008999999999999278,
+    0.1282819355418048
+  ],
+  "first_touchdown_ball_xyz_m": [
+    -0.10367011847530971,
+    -0.08755002768888505,
+    0.019914812035103247
+  ],
+  "horizontal_displacement_release_to_touchdown_mm": 131.42223227717136,
+  "horizontal_displacement_start_to_touchdown_mm": 240.48043741857097,
+  "other_contacts_between_bucket_and_floor": [
+    "inspire_palm",
+    "inspire_r_base_link",
+    "rim_contact_0",
+    "rim_contact_1",
+    "rim_contact_45",
+    "rim_contact_46",
+    "rim_contact_47"
+  ]
+}

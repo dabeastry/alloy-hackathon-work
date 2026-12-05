@@ -1,0 +1,11 @@
+{
+  "id": "d6579a81ddfc45239d107bed6934c9e5",
+  "goal": "I want to build a robot arm the arduino bionical hand to throw a ball into a hoop for a hackathon, how do i do this?",
+  "brief": {
+    "resources": "Team-reported resources: Hiwonder bionic hand kit described as Arduino-based, a ball and hoop. Sithula handles embedded control and wiring, Pixlemon camera observations, dabeastry assembly and trials, ig_zeus integration, Louie_O modelling, Zartarius test evidence. Board model, assembly status and the hand's ability to release the ball have yet to be confirmed. Begin at the bench with a soft ball; no measurements have been supplied.",
+    "criterion": "Proposed demo check for team review: film one supervised tabletop trial in which the hand releases the soft ball and the ball passes through the hoop. First establish that the hand can open and release the ball. Record what actually happens, including a miss."
+  },
+  "phase": "review",
+  "advisor_status": "complete",
+  "design_brief": "Proposed bench protocol for review\n1. Check the kit at the bench (Sithula)\nInspect the unpowered kit and identify the controller model and assembly status.\nEvidence: Record the board label and any incomplete assembly, marking unknowns explicitly.\n\n2. Check soft-ball release (dabeastry)\nOnce the kit is ready, use its documented open command to check whether the stationary hand releases a soft ball into a tray.\nEvidence: Record whether the hand opened and whether the ball dropped free, stuck, or slipped early.\n\n3. Film one tabletop hoop trial (Pixlemon)\nAfter release is confirmed, film one supervised trial with the stationary hand releasing the soft ball above the tabletop hoop.\nEvidence: Record whether the ball released and passed fully through the hoop, including any miss."
+}

@@ -1,0 +1,54 @@
+{
+  "held_out_quarter_mm": {
+    "tp": 46,
+    "tn": 1508,
+    "fp": 47,
+    "fn": 447,
+    "balanced_accuracy": 0.5315406038233011
+  },
+  "pi_resolution_fit": {
+    "feature": "arc_5_residual_mm",
+    "threshold_mm": 0.25,
+    "development": {
+      "tp": 432,
+      "tn": 1054,
+      "fp": 490,
+      "fn": 72,
+      "balanced_accuracy": 0.7698926720947445
+    },
+    "held_out_quarter_mm": {
+      "tp": 428,
+      "tn": 1130,
+      "fp": 425,
+      "fn": 65,
+      "balanced_accuracy": 0.7974211305544504
+    }
+  },
+  "label": "at least three simulated first returns on the CAD rim",
+  "feature": "arc_5_residual_mm",
+  "threshold_mm": 0.025,
+  "candidate_count": 21,
+  "development": {
+    "tp": 413,
+    "tn": 1172,
+    "fp": 372,
+    "fn": 91,
+    "balanced_accuracy": 0.7892559009786989
+  },
+  "held_out": {
+    "tp": 415,
+    "tn": 1239,
+    "fp": 316,
+    "fn": 78,
+    "balanced_accuracy": 0.8192847778872054
+  },
+  "held_out_existing_arc": {
+    "tp": 147,
+    "tn": 1318,
+    "fp": 237,
+    "fn": 346,
+    "balanced_accuracy": 0.5728814333139842
+  },
+  "development_scans": 2048,
+  "held_out_scans": 2048
+}

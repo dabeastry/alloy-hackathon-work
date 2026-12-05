@@ -1,0 +1,45 @@
+{
+  "fixtures": [
+    {
+      "case": "centered",
+      "center_beam_hit": "cad_rim",
+      "center_beam_mm": 155.0,
+      "rim_hits": 27,
+      "observed_arc": true,
+      "passed": true
+    },
+    {
+      "case": "raised",
+      "center_beam_hit": null,
+      "center_beam_mm": null,
+      "rim_hits": 0,
+      "observed_arc": false,
+      "passed": true
+    },
+    {
+      "case": "occluded",
+      "center_beam_hit": "screen",
+      "center_beam_mm": 95.0,
+      "rim_hits": 0,
+      "observed_arc": false,
+      "passed": true
+    },
+    {
+      "case": "blind_zone",
+      "center_beam_hit": null,
+      "center_beam_mm": null,
+      "rim_hits": 0,
+      "observed_arc": false,
+      "passed": true
+    },
+    {
+      "case": "round_decoy",
+      "center_beam_hit": "round_can",
+      "center_beam_mm": 155.0,
+      "rim_hits": 0,
+      "observed_arc": true,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

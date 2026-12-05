@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#143c36">
+<title>Experiment coordinator</title>
+<style>
+:root{color-scheme:light;--ink:#173632;--faint:#50685f;--paper:#f4f4eb;--panel:#fffef8;--line:#cbd2c5;--accent:#185947;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif}
+header{background:var(--ink);color:#fffef4}
+.bar,main{width:min(1050px,calc(100% - 40px));margin:auto}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px;font-weight:650}
+.brand{display:flex;align-items:center;gap:.75rem}
+.mark{width:20px;height:20px;border:2px solid #c9ed99;border-radius:50%;box-shadow:inset 0 0 0 4px var(--ink);background:#c9ed99}
+header a{color:#d6e6da;font-size:.9rem}
+main{padding:clamp(24px,4vw,48px) 0 65px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(2.35rem,6vw,4.3rem);line-height:1.03;letter-spacing:-.055em;margin-bottom:1.05rem;font-weight:580;overflow-wrap:anywhere}
+h2{font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.2;letter-spacing:-.035em}
+h3{font-size:1rem;margin:0}
+.sub{max-width:60ch;color:var(--faint);margin-bottom:1.8rem}
+.eyebrow{font:600 .76rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:12px}
+.panel{background:var(--panel);padding:clamp(20px,4vw,36px);border:1px solid var(--line);border-radius:12px;min-width:0}
+#start-form{max-width:760px}
+.row,.work{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+.work{grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);align-items:start}
+label{display:block;font-size:.95rem;font-weight:650;margin-bottom:5px}
+input,textarea,select{width:100%;background:white;color:var(--ink);border:1px solid #99aa9f;border-radius:6px;padding:11px 13px;font:inherit;min-height:44px}
+textarea{resize:vertical;min-height:90px}
+.field{margin-bottom:18px}
+button,.action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:7px;border:1px solid var(--accent);background:var(--accent);color:white;font-family:inherit;font-size:.94rem;font-weight:650;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #498155;outline-offset:3px}
+.notice{max-width:760px;border-left:4px solid #9b5c29;background:#fff2df;color:#60421b;padding:12px 16px;margin:0 0 16px}
+#run-goal{max-width:68ch;font-size:clamp(1.1rem,2vw,1.55rem);line-height:1.35;letter-spacing:-.02em;margin-bottom:.3rem}
+#assignment{margin-bottom:1.25rem}
+#card-title,#plan-title{font-size:clamp(1.6rem,3vw,2.15rem);margin-bottom:.65rem}
+#plan-panel,#planning-route{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:20px}
+#plan-panel p,#planning-route p{margin-bottom:12px}
+#manual-toggle{margin-bottom:16px;background:transparent;color:var(--accent)}
+#timeline{list-style:none;padding:0}
+#timeline li{position:relative;padding:0 0 1rem 1.1rem;border-left:1px solid var(--line)}
+#timeline li:before{content:"";position:absolute;width:7px;height:7px;background:var(--accent);border-radius:50%;left:-4px;top:.55rem}
+#timeline li:last-child{border-color:transparent}
+.detail{margin:.22rem 0 0;color:var(--faint);font-size:.93rem;white-space:pre-line;overflow-wrap:anywhere}
+#instruction,#result-text{white-space:pre-line;overflow-wrap:anywhere}
+.run-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.run-links a,.run-links button{color:var(--accent);background:transparent;font:inherit;font-size:.9rem;text-decoration:underline;border:0;padding:6px 0;min-height:36px}
+[hidden]{display:none!important}
+@media(max-width:680px){.row,.work{grid-template-columns:1fr}.row{gap:0}.bar,main{width:calc(100% - 28px)}.bar{min-height:56px}.work{gap:14px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><span class="mark" aria-hidden="true"></span>Experiment coordinator</div><a id="restart" href="?" hidden>New experiment</a></div></header>
+<main>
+<section id="intake">
+<p class="eyebrow">Experiment setup</p>
+<h1>What do you want to build?</h1>
+<p class="sub">Describe your goal. The coordinator helps your team plan a first test, assign the work and record what happened.</p>
+<form id="start-form" class="panel">
+<div class="field"><label for="goal">What should the robot do?</label><textarea id="goal" name="goal" required placeholder="I want our bionic hand to get a soft ball through a hoop."></textarea></div>
+<div class="field"><label for="workflow">Where are you starting?</label><select id="workflow" name="workflow"><option value="plan">I have an idea and need a build plan</option><option value="calibrate">I have a ball-and-bucket rig and measurements for two settings</option></select></div>
+<div class="row">
+<div class="field"><label for="operator">Your name</label><input id="operator" name="operator" autocomplete="given-name" required></div>
+<div class="field"><label for="skill">Your role</label><select id="skill" name="skill"><option value="operator">Operator</option><option value="engineer">Engineer</option></select></div>
+</div>
+<p id="intake-notice" class="notice" role="alert" hidden></p>
+<button type="submit">Continue</button>
+</form>
+</section>
+<section id="run" hidden>
+<p id="run-status" class="eyebrow"></p><h1 id="run-goal"></h1><p class="sub" id="assignment"></p>
+<div class="work">
+<article class="panel">
+<div id="planning-route" hidden><h2>Still building your setup?</h2><p>Get a first test and a task list for your team. You can start with the equipment you have today.</p><button type="button" id="plan-build">Help me plan the build</button></div>
+<div id="plan-panel" hidden>
+<h2 id="plan-title" tabindex="-1"></h2><p id="design-brief" class="detail" aria-live="polite"></p>
+<button type="button" id="adopt" hidden>Approve plan and open first task</button>
+</div>
+<button type="button" id="manual-toggle" aria-controls="current-card" aria-expanded="false" hidden>Enter a specialist handoff</button>
+<div id="current-card" hidden>
+<p class="eyebrow">Your next step</p><h2 id="card-title" tabindex="-1"></h2><p id="instruction"></p>
+<form id="step-form"><div id="fields"></div><button id="step-submit" type="submit">Complete instruction</button></form>
+</div>
+<p id="run-notice" class="notice" role="alert" hidden></p>
+<div id="result" hidden><h2>Experiment result</h2><p id="result-text"></p></div>
+</article>
+<aside class="panel"><h2>Run history</h2><ol id="timeline"></ol>
+<div id="cloud" hidden><h3>Cloud simulation</h3><p class="detail" id="cloud-detail"></p></div>
+<div class="run-links"><button id="copy" type="button">Copy run link</button><a id="report" download>Download report</a><a id="mission" download>Download Alloy mission</a></div>
+</aside>
+</div>
+</section>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const intake = byId('intake');
+const runView = byId('run');
+const fields = byId('fields');
+let current = null;
+let busy = false;
+let dirty = false;
+let checking = false;
+const runPath = id => '/api/runs/' + encodeURIComponent(id);
+
+function inform(message) {
+  const notice = byId(current ? 'run-notice' : 'intake-notice');
+  notice.textContent = message;
+  notice.hidden = !message;
+  if (message) notice.scrollIntoView({block:'nearest'});
+}
+async function api(path, payload) {
+  const options = payload === undefined ? {} : {
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
+  };
+  const response = await fetch(path, options);
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const reason = data.error?.message || data.message || data.error;
+    const error = new Error(typeof reason === 'string' ? reason : 'Request failed (' + response.status + ').');
+    error.status = response.status;
+    throw error;
+  }
+  return data;
+}
+function addField(def) {
+  const wrap = document.createElement('div');
+  wrap.className = 'field';
+  const label = document.createElement('label');
+  const el = document.createElement(def.type === 'select' ? 'select' : 'input');
+  el.id = 'field-' + def.key;
+  el.name = def.key;
+  el.required = def.required !== false;
+  label.htmlFor = el.id;
+  label.textContent = def.label;
+  if (def.type === 'select') {
+    const empty = document.createElement('option');
+    empty.value = '';
+    empty.textContent = 'Choose an option';
+    el.append(empty);
+    for (const option of def.options || []) {
+      const item = document.createElement('option');
+      item.value = option;
+      item.textContent = option;
+      el.append(item);
+    }
+  } else {
+    el.type = def.type === 'number' ? 'number' : 'text';
+    if (el.type === 'number') el.step = 'any';
+    if (def.key === 'resources') el.placeholder = 'Equipment you have and who can help use it';
+    if (def.key === 'criterion') el.placeholder = 'What should happen, and how will you check it?';
+  }
+  wrap.append(label, el);
+  fields.append(wrap);
+}
+function renderCloud(cloud) {
+  byId('cloud').hidden = !cloud;
+  byId('cloud-detail').textContent = cloud ? [cloud.status, cloud.detail, cloud.run_id].filter(Boolean).join(' · ') : '';
+}
+function renderPlan(state, manualOpen) {
+  const review = state.phase === 'review' && !!state.advisor_status;
+  const failed = state.advisor_status === 'error';
+  const showManual = !review || manualOpen || failed;
+  byId('plan-panel').hidden = !review;
+  byId('manual-toggle').hidden = !review || failed;
+  byId('manual-toggle').setAttribute('aria-expanded', String(showManual));
+  byId('manual-toggle').textContent = showManual ? 'Hide specialist handoff' : 'Enter a specialist handoff';
+  byId('current-card').hidden = !state.card || !showManual;
+  byId('adopt').hidden = !review || !state.can_adopt;
+  if (!review) return;
+  if (state.can_adopt) {
+    byId('plan-title').textContent = 'Review your team’s plan';
+    byId('design-brief').textContent = (state.design_brief || '').replace(/^Proposed bench protocol for review\s*/,'');
+  } else if (failed) {
+    byId('plan-title').textContent = 'The planner needs a hand';
+    byId('design-brief').textContent = state.design_brief || 'You can continue with a specialist below.';
+  } else {
+    byId('plan-title').textContent = 'Codex is drafting your team’s tasks';
+    byId('design-brief').textContent = 'The plan will appear here for your review. You can keep this page open.';
+  }
+}
+function render(state) {
+  dirty = false;
+  renderCloud(state.cloud);
+  renderPlan(state, false);
+  byId('planning-route').hidden = state.phase !== 'calibrate';
+  byId('mission').href = runPath(state.id) + '/mission.mcap';
+  current = state;
+  intake.hidden = true;
+  runView.hidden = false;
+  byId('restart').hidden = false;
+  byId('run-status').textContent = 'Experiment · ' + state.status.replaceAll('_',' ');
+  byId('run-goal').textContent = state.goal;
+  byId('assignment').textContent = state.card?.assignee || (state.operator + ' · ' + state.skill);
+  byId('report').href = runPath(state.id) + '/report.md';
+  byId('result').hidden = !!state.card && !state.result;
+  byId('result-text').textContent = state.result || (state.card ? '' : state.status.replaceAll('_',' '));
+  fields.replaceChildren();
+  if (state.card) {
+    byId('card-title').textContent = state.card.title;
+    byId('instruction').textContent = state.card.instruction;
+    byId('step-submit').textContent = state.phase === 'scope'
+      ? (state.planner_enabled ? 'Generate my team’s plan' : 'Save brief and continue')
+      : state.phase === 'calibrate' ? 'Compare the two settings' : 'Complete instruction';
+    for (const field of state.card.fields || []) addField(field);
+  }
+  const timeline = byId('timeline');
+  timeline.replaceChildren();
+  for (const event of state.history || []) {
+    const li = document.createElement('li');
+    const title = document.createElement('h3');
+    const detail = document.createElement('p');
+    title.textContent = event.title;
+    detail.className = 'detail';
+    detail.textContent = event.detail;
+    li.append(title, detail);
+    timeline.append(li);
+  }
+  const url = new URL(window.location.href);
+  url.searchParams.set('run', state.id);
+  history.replaceState(null, '', url);
+}
+async function submit(button, request) {
+  if (busy) return;
+  busy = true;
+  button.disabled = true;
+  inform('');
+  try {
+    render(await request());
+    if (!byId('plan-panel').hidden) byId('plan-title').focus();
+    else if (current.card) byId('card-title').focus();
+  } catch (error) {
+    if (error.status === 409 && current && dirty) {
+      inform('Another device updated this run. Copy any entries you need, then reload for the current task.');
+    } else if (error.status === 409 && current) {
+      try {
+        render(await api(runPath(current.id)));
+        inform('Another device updated this experiment. The current instruction is shown below.');
+      } catch (reloadError) { inform(reloadError.message); }
+    } else { inform(error.message); }
+  } finally {
+    button.disabled = false;
+    busy = false;
+  }
+}
+byId('start-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const values = Object.fromEntries(new FormData(form));
+  submit(form.querySelector('button[type=submit]'), () => api('/api/runs', values));
+});
+byId('step-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const values = Object.fromEntries(new FormData(form));
+  for (const el of fields.querySelectorAll('input[type=number]')) {
+    if (el.value !== '') values[el.name] = el.valueAsNumber;
+  }
+  submit(byId('step-submit'), () => api(runPath(current.id) + '/steps', {version:current.version, values}));
+});
+byId('plan-build').addEventListener('click', event => {
+  submit(event.currentTarget, () => api(runPath(current.id) + '/plan', {version:current.version}));
+});
+byId('manual-toggle').addEventListener('click', () => {
+  renderPlan(current, byId('current-card').hidden);
+});
+byId('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(location.href);
+    byId('copy').textContent = 'Run link copied';
+  } catch {
+    inform('Open this run on another device using the address in your browser.');
+  }
+});
+async function resume() {
+  const id = new URLSearchParams(location.search).get('run');
+  if (!id) return;
+  try { render(await api(runPath(id))); }
+  catch (error) { inform('Could not open this experiment. ' + error.message); }
+}
+fields.addEventListener('input', () => { dirty = true; });
+async function refresh() {
+  if (!current || busy || checking || document.hidden) return;
+  if (!current.card && !['queued', 'running'].includes(current.cloud?.status) && !['queued', 'running'].includes(current.advisor_status)) return;
+  const seen = current;
+  checking = true;
+  try {
+    const latest = await api(runPath(seen.id));
+    if (current !== seen || busy) return;
+    renderCloud(latest.cloud);
+    if (latest.version === seen.version) {
+      current.cloud = latest.cloud;
+      if (current.design_brief !== latest.design_brief || current.advisor_status !== latest.advisor_status) {
+        current.design_brief = latest.design_brief;
+        current.advisor_status = latest.advisor_status;
+        current.can_adopt = latest.can_adopt;
+        renderPlan(latest, !byId('current-card').hidden);
+      }
+    } else if (!dirty) {
+      render(latest);
+    } else {
+      inform('Another device updated this run. Your entry is still here. Reload to view the latest instruction.');
+    }
+  } catch {
+    // A short disconnect is retried on the next tick. Form submission surfaces failures.
+  } finally { checking = false; }
+}
+byId('adopt').addEventListener('click', event => {
+  submit(event.currentTarget, () => api(runPath(current.id) + '/adopt', {version: current.version}));
+});
+setInterval(refresh, 3500);
+resume();
+</script>
+</body>
+</html>

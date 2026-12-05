@@ -1,0 +1,54 @@
+{
+  "workers": 8,
+  "per_split": 1024,
+  "mujoco": "3.17.0",
+  "visibility_criterion": "At least one first-return ray hits the named CAD geometry.",
+  "scan_model": "360 ideal horizontal rays spaced one degree, 1.5 m maximum; out-of-range or missing first returns stored as null.",
+  "board_yaw_convention": "Absolute world Z rotation in degrees.",
+  "split_seed_bases": {
+    "development": 230001,
+    "held_out": 924001
+  },
+  "metrics": {
+    "development_0mm": {
+      "scans": 1024,
+      "rim_visible": 295,
+      "board_only": 313,
+      "no_hoop_or_board": 416,
+      "three_or_more_rim_rays": 280,
+      "arc_detected": 250,
+      "arc_without_rim": 149,
+      "clutter_returned": 200
+    },
+    "development_150mm": {
+      "scans": 1024,
+      "rim_visible": 239,
+      "board_only": 303,
+      "no_hoop_or_board": 482,
+      "three_or_more_rim_rays": 224,
+      "arc_detected": 171,
+      "arc_without_rim": 116,
+      "clutter_returned": 190
+    },
+    "held_out_0mm": {
+      "scans": 1024,
+      "rim_visible": 295,
+      "board_only": 307,
+      "no_hoop_or_board": 422,
+      "three_or_more_rim_rays": 276,
+      "arc_detected": 237,
+      "arc_without_rim": 136,
+      "clutter_returned": 177
+    },
+    "held_out_150mm": {
+      "scans": 1024,
+      "rim_visible": 242,
+      "board_only": 307,
+      "no_hoop_or_board": 475,
+      "three_or_more_rim_rays": 217,
+      "arc_detected": 147,
+      "arc_without_rim": 101,
+      "clutter_returned": 160
+    }
+  }
+}

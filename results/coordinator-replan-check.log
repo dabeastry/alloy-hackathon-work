@@ -1,0 +1,30 @@
+Generic run /2ce595d9d0034861a542ea6eb238357d
+complete Proposed bench protocol for review
+1. Check the complete tray (Bench technician)
+Match the four labelled wooden blocks to the printed photo and check that all labels are visible in the overhead phone view.
+Evidence: Draft a synthetic baseline observation. Accept the setup if all four labels match the photo and are readable.
+
+2. Stage two missing-block trials (Bench technician)
+Reset the tray before each trial, then omit a different block without telling the trainee which one is missing.
+Evidence: Draft two synthetic trial observations. Compare each staged tray with the photo and accept it if exactly one block is missing.
+
+3. Check the tray before handoff (Trainee operator)
+Compare each staged tray with the photo and flag the missing block before handoff. Start timing when the tray is revealed.
+Evidence: Use synthetic observations only. Check whether each trial shows the correct block flagged in under 30 seconds.
+Revised protocol after simulated camera failure: Proposed bench protocol for review
+1. Check the complete tray (Bench technician)
+Compare the four labelled wooden blocks with the printed reference photo and list their labels on a paper checklist.
+Evidence: Draft a synthetic baseline observation. Accept if all four labels are readable and match the reference photo.
+
+2. Stage two missing-block trials (Bench technician)
+Reset the tray before each trial, omit a different block each time, and privately mark its label on the paper checklist.
+Evidence: Draft a synthetic observation for each trial. Accept if each staged tray differs from the reference by exactly one block and the omitted labels are different.
+
+3. Flag the missing block before handoff (Trainee operator)
+Ask the technician to start the stopwatch at tray reveal and stop it when you name the missing label after comparing the tray with the photo.
+Evidence: Use synthetic observations only on the paper checklist. Accept if the flagged label matches the staged omission before handoff and the elapsed time is under 30 seconds in both trials.
+Check the complete tray Bench technician
+Stage two missing-block trials Bench technician
+Flag the missing block before handoff Trainee operator
+report.md 3542
+mission.mcap 10166
