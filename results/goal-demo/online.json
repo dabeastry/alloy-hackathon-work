@@ -1,0 +1,36 @@
+{
+  "run_id": "63d5a836ce60410f9524ac3a49f05d8e",
+  "session_id": "ses-3XRAKXTMJB8W8YGW0XGTKSTBAA",
+  "livestream": true,
+  "phase_at_check": "running",
+  "params": {
+    "view_seconds": 720
+  },
+  "viewport": {
+    "fps": 50.0,
+    "seed": 3345644082,
+    "asset": "goal_show.npz",
+    "geoms": 44,
+    "frames": 712,
+    "source": "Scripted virtual placement and arm turn; recorded Antioch free flight",
+    "yaw_deg": [
+      -32.57674314703762,
+      33.81409515891082,
+      12.27382633028563
+    ],
+    "shot_count": 3,
+    "shot_starts": [
+      0,
+      238,
+      484
+    ],
+    "cloud_run_id": "2228b6d49e0d4604b68a73761554b48a",
+    "flight_sha256": "cc49ac49251de2c25e7b0004e8b7696f1827ff0d19e8de0df4c8fe4d5ba83d7f",
+    "yaw_range_deg": [
+      -32.57674314703762,
+      33.81409515891082
+    ],
+    "playback_speed": 1.0,
+    "viewport_ready": true
+  }
+}
