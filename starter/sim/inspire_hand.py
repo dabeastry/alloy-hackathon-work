@@ -61,6 +61,23 @@ def mount_attachment(stage, hand_path):
     return str(mesh.GetPath()), count, angle
 
 
+def orient_cup_up(stage, hand, mesh_path):
+    from pxr import Gf, UsdGeom, UsdPhysics
+
+    mesh = stage.GetPrimAtPath(mesh_path)
+    world_transform = UsdGeom.XformCache().GetLocalToWorldTransform(mesh)
+    cup_axis = world_transform.TransformDir(Gf.Vec3d(0, 1, 0))
+    rotation = Gf.Rotation(cup_axis, Gf.Vec3d(0, 0, 1))
+    UsdGeom.Xformable(hand).AddOrientOp(UsdGeom.XformOp.PrecisionDouble, "cupUp").Set(rotation.GetQuat())
+
+    # The fixed joint's body0 is the world, so rotate that frame with the hand.
+    anchor = UsdPhysics.FixedJoint.Get(stage, hand.GetPath().AppendPath("Physics/FixedJoint"))
+    position = rotation.TransformDir(Gf.Vec3d(anchor.GetLocalPos0Attr().Get()))
+    orientation = rotation.GetQuat() * Gf.Quatd(anchor.GetLocalRot0Attr().Get())
+    anchor.GetLocalPos0Attr().Set(Gf.Vec3f(position))
+    anchor.GetLocalRot0Attr().Set(Gf.Quatf(orientation))
+
+
 @antioch.scenario(
     tags=["hand", "inspire", "viewer"],
     capture=False,
@@ -71,16 +88,17 @@ def inspire_middle_live(
     view_seconds: int = antioch.param(300, ge=10, le=600),
     attach_stl: bool = True,
     curl_finger: bool = True,
+    cup_up: bool = False,
 ) -> None:
-    """Drive the middle finger's proximal joint and let the stock mimic joint follow."""
+    """Show the middle finger and its attachment in the selected pose."""
     from time import monotonic, sleep
 
     import numpy as np
-    from isaacsim.core.experimental.prims import Articulation
+    from isaacsim.core.experimental.prims import Articulation, RigidPrim
     from isaacsim.core.experimental.utils.stage import add_reference_to_stage
     from isaacsim.core.utils.viewports import set_camera_view
     from isaacsim.storage.native import get_assets_root_path
-    from pxr import Usd, UsdLux, UsdPhysics
+    from pxr import Gf, Usd, UsdGeom, UsdLux, UsdPhysics
 
     asset_root = get_assets_root_path()
     if not asset_root:
@@ -98,6 +116,8 @@ def inspire_middle_live(
         raise RuntimeError(f"Expected one Inspire articulation root, found {roots}")
     if attach_stl:
         mesh_path, triangle_count, angle = mount_attachment(stage, hand.GetPath())
+        if cup_up:
+            orient_cup_up(stage, hand, mesh_path)
         run.add_results(
             {
                 "attachment_prim": mesh_path,
@@ -112,6 +132,9 @@ def inspire_middle_live(
     UsdLux.DomeLight.Define(stage, "/World/InspireLight").CreateIntensityAttr(1200)
     world.reset()
     robot = Articulation(roots[0])
+    distal_link = (
+        RigidPrim(str(hand.GetPath().AppendChild("right_middle_2"))) if cup_up and attach_stl else None
+    )
     names = list(robot.dof_names)
     middle = names.index("right_middle_1_joint")
     follower = names.index("right_middle_2_joint")
@@ -125,8 +148,12 @@ def inspire_middle_live(
     if not curl_finger:
         curled = opened
 
-    # A three-quarter view of the back keeps the mount and the distal segment visible.
-    set_camera_view(eye=[-0.44, -0.25, 0.22], target=[-0.02, 0.005, 0.13])
+    if cup_up:
+        bounds = UsdGeom.BBoxCache(Usd.TimeCode.Default(), [UsdGeom.Tokens.default_, UsdGeom.Tokens.render])
+        center = bounds.ComputeWorldBound(hand).ComputeAlignedRange().GetMidpoint()
+        set_camera_view(eye=list(center + Gf.Vec3d(0.26, -0.31, 0.28)), target=list(center))
+    else:
+        set_camera_view(eye=[-0.44, -0.25, 0.22], target=[-0.02, 0.005, 0.13])
     run.add_results(
         {
             "asset": asset,
@@ -167,4 +194,15 @@ def inspire_middle_live(
                     settled = measurements[-1, [middle, follower]]
                     run.add_result("straight_middle_angles_deg", settled.tolist())
                     run.check("both middle joints held straight", bool(np.max(np.abs(settled)) < 5))
+                if distal_link is not None:
+                    _, orientation = distal_link.get_world_poses()
+                    w, x, y, z = orientation.numpy()[0].tolist()
+                    rotation = Gf.Rotation(Gf.Quatd(w, Gf.Vec3d(x, y, z)))
+                    axis = rotation.TransformDir(Gf.Vec3d(*attachment_axes()[1].tolist())).GetNormalized()
+                    tilt = math.degrees(math.acos(max(-1.0, min(1.0, axis[2]))))
+                    run.add_result("cup_tilt_from_world_up_deg", tilt)
+                    if curl_finger:
+                        run.check("cup returns to world up", tilt < 3)
+                    else:
+                        run.check("cup faces world up", tilt < 1)
             sleep(max(0.0, start + (tick + 4) * DT - monotonic()))
