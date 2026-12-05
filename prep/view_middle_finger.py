@@ -1,6 +1,7 @@
 """Open the repository's uHand URDF in a local MuJoCo tabletop contact demo."""
 
 import argparse
+import hashlib
 import json
 import math
 import tempfile
@@ -11,7 +12,7 @@ from threading import Event
 
 import mujoco
 import numpy as np
-from bench_range_world import RANGES_CM, BenchRangeTrial
+from bench_range_world import PROFILE, RANGES_CM, BenchRangeTrial
 from cup_geometry import CUP_CONTACT_PREFIX, add_bucket
 from hoop_observation import add_hoop_and_lidar, scan_scene
 from inspire_visual import apply_inspire_visual
@@ -39,6 +40,7 @@ def load_scene(
     lidar_side="left",
     hoop_lift_mm=0.0,
     bench_range=False,
+    hand_only=False,
 ):
     rel = Path("starter/sim/uhand/uhand.urdf")
     path = next(
@@ -156,7 +158,155 @@ def load_scene(
         # The empirical release replaces bucket contacts; only the floor contacts the ball.
         ball.find("geom").set("contype", "2")
         ball.find("geom").set("conaffinity", "0")
+    if hand_only:
+        world.remove(ball)
     return mujoco.MjModel.from_xml_string(ET.tostring(scene, encoding="unicode"))
+
+
+def load_cloud_flights(path):
+    raw = path.read_bytes()
+    manifest = path.with_name("result.json")
+    if manifest.exists():
+        artifact = json.loads(manifest.read_text())["artifacts"][path.name]
+        if hashlib.sha256(raw).hexdigest() != artifact["sha256"]:
+            raise ValueError(f"Antioch artifact digest mismatch: {path}")
+    doc = json.loads(raw)
+    if (
+        doc["schema_version"] != 1
+        or doc["source"] != "Antioch Isaac Sim PhysX"
+        or not math.isclose(doc["ball_radius_m"], BALL_RADIUS)
+    ):
+        raise ValueError("Expected an Antioch PhysX recording of the 40 mm ball")
+    dt = float(doc["physics_dt_s"])
+    if not math.isfinite(dt) or dt <= 0:
+        raise ValueError("Recording timestep must be positive and finite")
+    tracks = {}
+    for row in doc["trials"]:
+        if row["height_offset_mm"] != 0:
+            continue
+        delay = row["delay_s"]
+        if (
+            delay in tracks
+            or delay not in RANGES_CM
+            or not math.isclose(row["bench_cm"], RANGES_CM[delay])
+        ):
+            raise ValueError(f"Unexpected nominal bench setting {delay}")
+        points = np.asarray(row["positions_m"], dtype=float)
+        if (
+            points.ndim != 2
+            or points.shape[1] != 3
+            or len(points) < 2
+            or not np.isfinite(points).all()
+        ):
+            raise ValueError(f"Invalid nominal position data for delay {delay}")
+        tracks[delay] = points
+    if tracks.keys() != RANGES_CM.keys():
+        raise ValueError("Recording needs one nominal lane per measured preset")
+    return dt, tracks
+
+
+class CloudFlightTrial(BenchRangeTrial):
+    """Use the local bucket until separation, then play back a measured cloud pose stream."""
+
+    def __init__(self, delay, recordings, hand_model):
+        self.recordings = recordings
+        self.frame_dt, tracks = recordings
+        self.track = tracks[delay]
+        self.hand_model = hand_model
+        self.hand_data = mujoco.MjData(hand_model)
+        super().__init__(delay)
+
+    def reset(self):
+        super().reset()
+        self.zero_time = None
+        self.ended = False
+
+    def step(self, model, data, bent_angles, start_time):
+        if self.zero_time is None:
+            super().step(model, data, bent_angles, start_time)
+            if self.release is None:
+                return
+            self.height_error = self.release[2] - self.track[0, 2]
+            if abs(self.height_error) > 0.0005:
+                raise ValueError(
+                    f"Cloud release height differs by {self.height_error * 1000:.2f} mm"
+                )
+            self.zero_time = data.time
+            self.translation = self.release - self.track[0]
+            # Continue the hand in a separate model containing only the three finger joints.
+            # The displayed ball gets its pose exclusively from the recording after this point.
+            h = self.hand_data
+            mujoco.mj_resetData(self.hand_model, h)
+            h.qpos[:] = data.qpos[:3]
+            h.qvel[:] = data.qvel[:3]
+            h.ctrl[:] = data.ctrl
+            h.time = data.time
+            h.qacc_warmstart[:] = data.qacc_warmstart[:3]
+            mujoco.mj_forward(self.hand_model, h)
+        else:
+            elapsed = self.hand_data.time - start_time
+            if elapsed < self.delay:
+                interval = PROFILE["command_update_s"]
+                progress = (
+                    math.floor((elapsed + 1e-10) / interval) * interval / self.delay
+                )
+                self.hand_data.ctrl[:] = bent_angles * (1 - progress)
+            else:
+                self.hand_data.ctrl[:] = 0
+            mujoco.mj_step(self.hand_model, self.hand_data)
+            data.qpos[:3] = self.hand_data.qpos
+            data.qvel[:3] = self.hand_data.qvel
+            data.time = self.hand_data.time
+        frame = min((data.time - self.zero_time) / self.frame_dt, len(self.track) - 1)
+        left = min(int(frame), len(self.track) - 2)
+        delta = self.track[left + 1] - self.track[left]
+        ball = data.joint("ball_free")
+        ball.qpos[:3] = self.translation + self.track[left] + (frame - left) * delta
+        self.ended = frame >= len(self.track) - 1
+        ball.qvel[:3] = 0 if self.ended else delta / self.frame_dt
+        mujoco.mj_forward(model, data)
+
+    def readout(self):
+        if self.zero_time is None:
+            phase = (
+                "Local MuJoCo | Leaving bucket"
+                if self.exit_start is not None
+                else "Local MuJoCo | Bucket hold"
+            )
+        elif self.ended:
+            phase = "Antioch PhysX | Recording ended"
+        else:
+            phase = "Antioch PhysX | Recorded ball path"
+        return f"{phase}   |   {self.delay:g} s preset"
+
+    def check_exit(self, model, data, bent_angles, start_time, end_time):
+        samples = 0
+        max_error = 0.0
+        stamps = np.arange(len(self.track)) * self.frame_dt
+        while data.time < end_time:
+            self.step(model, data, bent_angles, start_time)
+            if self.zero_time is None:
+                continue
+            elapsed = data.time - self.zero_time
+            reference = np.array(
+                [np.interp(elapsed, stamps, axis) for axis in self.track.T]
+            )
+            expected = self.translation + reference
+            max_error = max(
+                max_error, float(np.linalg.norm(data.geom("ball").xpos - expected))
+            )
+            samples += 1
+        return {
+            "source": "Antioch Isaac Sim PhysX nominal lane",
+            "delay_s": self.delay,
+            "recorded_frames": len(self.track),
+            "release_height_difference_mm": self.height_error * 1000
+            if samples
+            else None,
+            "cloud_render_steps": samples,
+            "max_pose_error_mm": max_error * 1000 if samples else None,
+            "replay_verified": bool(samples and self.ended and max_error < 1e-7),
+        }
 
 
 def reset_trial(model, data, trial=None):
@@ -385,7 +535,11 @@ def view(model, trial=None):
             start = time.monotonic()
             if reset.is_set() or data.time >= TRIAL_TIME:
                 if trial is not None and delay != trial.delay:
-                    trial = BenchRangeTrial(delay)
+                    trial = (
+                        CloudFlightTrial(delay, trial.recordings, trial.hand_model)
+                        if isinstance(trial, CloudFlightTrial)
+                        else BenchRangeTrial(delay)
+                    )
                 reset_trial(model, data, trial)
                 reset.clear()
             if not paused.is_set():
@@ -436,7 +590,14 @@ if __name__ == "__main__":
         choices=sorted(RANGES_CM),
         help="Replay a measured bench setting in the range-calibrated world",
     )
+    parser.add_argument(
+        "--cloud-flight",
+        type=Path,
+        help="After bucket release, replay a nominal Antioch flight_batch.json lane",
+    )
     args = parser.parse_args()
+    if args.cloud_flight and args.delay_factor is None:
+        parser.error("--cloud-flight needs --delay-factor 0, 0.15 or 0.3")
     trial = None if args.delay_factor is None else BenchRangeTrial(args.delay_factor)
     if not 0 <= args.min_range_mm < 1500:
         parser.error(
@@ -453,6 +614,18 @@ if __name__ == "__main__":
         args.hoop_lift_mm,
         bench_range=trial is not None,
     )
+    if args.cloud_flight:
+        follow = load_scene(
+            args.hoop,
+            args.scan_height_mm,
+            args.lidar_side,
+            args.hoop_lift_mm,
+            bench_range=True,
+            hand_only=True,
+        )
+        trial = CloudFlightTrial(
+            args.delay_factor, load_cloud_flights(args.cloud_flight), follow
+        )
     if args.scan_json:
         data = mujoco.MjData(hand)
         reset_trial(hand, data)
@@ -463,7 +636,13 @@ if __name__ == "__main__":
     if args.check:
         result = check(hand, trial)
         print(json.dumps(result, indent=2))
-        if trial is not None and not (result["within_2mm"] and result["clean_exit"]):
+        if isinstance(trial, CloudFlightTrial) and not result["replay_verified"]:
+            raise SystemExit(1)
+        if (
+            trial is not None
+            and not isinstance(trial, CloudFlightTrial)
+            and not (result["within_2mm"] and result["clean_exit"])
+        ):
             raise SystemExit(1)
     if args.record:
         record(hand, args.record, trial)

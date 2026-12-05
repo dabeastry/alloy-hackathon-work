@@ -1,0 +1,27 @@
+{
+  "run_id": "a9a94cbd8be542e299b4fc23369008d2",
+  "frames": 3267,
+  "lanes": 27,
+  "first_floor_crossings": 0,
+  "physx_contact_events_verified": 0,
+  "nominal": [
+    {
+      "delay_s": 0.0,
+      "hardware_cm": 41.5,
+      "plane_crossing_cm": null,
+      "physx_contact_cm": null
+    },
+    {
+      "delay_s": 0.15,
+      "hardware_cm": 37.0,
+      "plane_crossing_cm": null,
+      "physx_contact_cm": null
+    },
+    {
+      "delay_s": 0.3,
+      "hardware_cm": 13.8,
+      "plane_crossing_cm": null,
+      "physx_contact_cm": null
+    }
+  ]
+}

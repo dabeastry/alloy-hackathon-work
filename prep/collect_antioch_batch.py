@@ -49,7 +49,7 @@ def collect(folder, record):
                     )
                     + "\n"
                 )
-        if state["outcome"]:
+        if phase == "completed" and state["outcome"]:
             (out / "result.json").write_text(raw)
             (out / "download.json").write_text(cli("download", run, "-o", str(out)))
             return state["outcome"] == "passed"

@@ -1,1 +1,5 @@
 {"phase": "prepared", "outcome": null, "recorded_at": 1796452128502764}
+{"phase": "assigned", "outcome": null, "recorded_at": 1796452361639714}
+{"phase": "running", "outcome": null, "recorded_at": 1796452363650785}
+{"phase": "completed", "outcome": "passed", "recorded_at": 1796452378954627}
+{"phase": "completed", "outcome": "passed", "recorded_at": 1796452378954627}

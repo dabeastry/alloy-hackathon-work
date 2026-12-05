@@ -28,6 +28,7 @@ def verify(folder):
         raise ValueError("Incomplete fixed-preset and release-height combinations")
     nominal = []
     floor_crossings = 0
+    observed_contacts = 0
     for row in rows:
         path = np.asarray(row["positions_m"])
         if (
@@ -49,12 +50,38 @@ def verify(folder):
         ):
             raise ValueError("Cloud and independent floor measurements disagree")
         floor_crossings += crossing_cm is not None
+        contact = row.get("first_physx_contact")
+        contact_cm = None
+        if contact is not None:
+            frame = contact["frame"]
+            xyz = np.array(contact["position_m"])
+            # Check the event against the recorded lane, floor and a nearby departure
+            # from the expected gravitational acceleration, independent of contact metadata.
+            dz = np.diff(path[:, 2]) / data["physics_dt_s"]
+            impulses = np.diff(dz) + 9.81 * data["physics_dt_s"]
+            if (
+                not 1 <= frame < len(path)
+                or not np.isfinite(xyz).all()
+                or (
+                    contact["other_actor"] != "/World/groundPlane/collisionPlane"
+                    or xyz[2] < -0.001
+                    or xyz[2] > path[frame - 1, 2] + 0.001
+                    or np.linalg.norm(path[frame, :2] - xyz[:2]) > 0.02
+                    or np.max(impulses[max(0, frame - 4) : frame + 2]) < 0.1
+                )
+            ):
+                raise ValueError(
+                    f"Unexpected contact for lane {row['lane']}: {contact}"
+                )
+            contact_cm = float(100 * (path[0, 0] - xyz[0]))
+            observed_contacts += 1
         if row["height_offset_mm"] == 0:
             nominal.append(
                 {
                     "delay_s": row["delay_s"],
                     "hardware_cm": row["bench_cm"],
-                    "cloud_cm": crossing_cm,
+                    "plane_crossing_cm": crossing_cm,
+                    "physx_contact_cm": contact_cm,
                 }
             )
     return {
@@ -62,6 +89,7 @@ def verify(folder):
         "frames": sum(len(r["positions_m"]) for r in rows),
         "lanes": len(rows),
         "first_floor_crossings": floor_crossings,
+        "physx_contact_events_verified": observed_contacts,
         "nominal": nominal,
     }
 

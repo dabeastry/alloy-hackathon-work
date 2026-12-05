@@ -1,5 +1,41 @@
 # Alloy hackathon | team handoff
 
+## Live hand on Antioch and Pi ring check
+
+Open the active session's **sim** viewer in Mission Control. The online Isaac viewport loops a recorded sequence of the actual mounted fingers, bucket, ball and hoop. It includes the hand motion through release and the recorded Antioch ball flight. The bundled archive currently shows the earlier 0.15 s recording. The exporter supports a three-preset cycle when given a new verified cloud recording. The team measured 52, 49 and 29 cm, respectively, from below release to first floor touch. Each clip replays a fixed trial. To launch another ten-minute session after the current one ends, run this from the repo root.
+
+```bash
+(cd starter && uv run --locked antioch scenario run mounted_hand_stream --stream --set view_seconds=600 --timeout 15m --detach)
+```
+
+From the Pi on the laptop's Wi-Fi, download the read-only ring check. If the Pi reports a missing Python dependency, install `python3-serial` and `python3-numpy` with apt. Close any other reader of the lidar serial port before starting.
+
+```bash
+curl -fSLo ring_watch.pyz http://172.20.86.81:8877/ring_watch.pyz
+/usr/bin/python3 ring_watch.pyz --bench-presets
+/usr/bin/python3 ring_watch.pyz --port /dev/ttyAMA0 --revolutions 10 --confirm-turns 3
+```
+
+With three-turn confirmation, the additional confirmed value requires three consecutive matching observations. One line per revolution reports `rim_like_arc`, `no_rim_evidence` or `insufficient_scan`. The frozen model compares the visible near-side arc with the outer contour of the 80 mm hoop. An object with a similar curvature can also pass. Only the Python bundle is served on port 8877. Rebuild it with `python3 prep/package_ring_watch.py`.
+
+## Replay Antioch cloud output in MuJoCo
+
+Antioch runs the physics. MuJoCo plays the downloaded ball positions and lidar returns. The flight scene starts at release and steps 27 independent lanes together. It combines the three existing bench presets with nine assumed release-height offsets. The scan scenario batches 32 viewpoints per GPU dispatch and compares the GPU ranges to Isaac PhysX raycasts. This scan uses a segmented 80 mm ring and a rectangular backboard.
+
+To resume the submitted runs from the repo root, run each collector in its own terminal. Re-running a collector uses the saved run IDs.
+
+```bash
+python3 prep/collect_antioch_batch.py results/antioch-flight/submit.json
+python3 prep/collect_antioch_batch.py results/antioch-scan/submit.json
+```
+
+After download, open either viewer. The flight viewer starts at the nominal release height. Left and right switch between height offsets, and Space pauses playback. In the lidar viewer, left and right select the recorded viewpoint and Space starts autoplay.
+
+```bash
+uv run --no-project --with mujoco==3.17.0 python prep/view_antioch_flights.py results/antioch-flight/*/flight_batch.json
+uv run --no-project --with mujoco==3.17.0 python prep/view_antioch_scans.py results/antioch-scan --source gpu
+```
+
 ## Pi lidar capture and simulated rim visibility
 
 The physical scripts arrived in commit `953a768` under `rpi/`. The servo script drives both GPIO channels together. The team reports ±45° of base travel. The source contains no separate base-axis calibration. The laptop experiment below measures whether one horizontal scan contains evidence of the rim. Its truth label requires at least three simulated first returns from the 80 mm hoop CAD.
@@ -39,13 +75,13 @@ Press **1**, **2** or **3** to switch trials, **Space** to pause and **R** to re
 
 | Key | Command delay | Team tape measurement | MuJoCo first floor touch |
 |---|---:|---:|---:|
-| 1 | 0 s | 41.5 cm | 41.40 cm |
-| 2 | 0.15 s | 37.0 cm | 37.01 cm |
-| 3 | 0.30 s | 13.8 cm | 13.80 cm |
+| 1 | 0 s | 52 cm | 51.88 cm |
+| 2 | 0.15 s | 49 cm | 49.02 cm |
+| 3 | 0.3 s | 29 cm | 28.99 cm |
 
 The tape starts directly below release. The reported settings command the servos from 132° to 50°. At zero delay the command changes immediately and the simulated joints still take time to move. Range mode carries the ball in the seat, then moves it out through the CAD opening over 40 ms during the finger swing. As the trailing edge clears the lip, MuJoCo takes over free flight with matching velocity. The headless check measures clearance against the cup wall at every millisecond of the exit and flight up to the first floor contact. The hoop sits outside the measurement lane. The exit timing, pose and 3.5 cm rise above release are modeling assumptions. Side-on footage would let us check both and measure release speed. The three landing marks are calibration data.
 
-[World parameters and measured ranges](prep/bench_range_world.json) · [Replay](results/hoop-cad/range-fit/replay.gif) · [First-contact results](results/hoop-cad/range-fit/)
+[World parameters and measured ranges](prep/bench_range_world.json) · [Revised fixed-preset replay](results/bench-range-v2/fixed-preset.gif) · [Revised calibration checks](results/bench-range-v2/) · [Earlier calibration replay](results/hoop-cad/range-fit/replay.gif)
 
 ## Mounted bucket and 80 mm hoop
 

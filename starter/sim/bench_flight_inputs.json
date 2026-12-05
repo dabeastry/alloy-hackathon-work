@@ -2,17 +2,17 @@
   "presets": [
     {
       "delay_s": 0.0,
-      "range_cm": 41.5,
+      "range_cm": 52.0,
       "release_height_m": 0.19357037137391173
     },
     {
       "delay_s": 0.15,
-      "range_cm": 37.0,
+      "range_cm": 49.0,
       "release_height_m": 0.1960237888692724
     },
     {
       "delay_s": 0.3,
-      "range_cm": 13.8,
+      "range_cm": 29.0,
       "release_height_m": 0.1984882621837956
     }
   ],

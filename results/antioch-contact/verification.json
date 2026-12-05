@@ -1,0 +1,27 @@
+{
+  "run_id": "bbf87b97d10d43a488d413a258bc50c1",
+  "frames": 3267,
+  "lanes": 27,
+  "first_floor_crossings": 0,
+  "physx_contact_events_verified": 27,
+  "nominal": [
+    {
+      "delay_s": 0.0,
+      "hardware_cm": 41.5,
+      "plane_crossing_cm": null,
+      "physx_contact_cm": 39.856067299842834
+    },
+    {
+      "delay_s": 0.15,
+      "hardware_cm": 37.0,
+      "plane_crossing_cm": null,
+      "physx_contact_cm": 35.38709282875061
+    },
+    {
+      "delay_s": 0.3,
+      "hardware_cm": 13.8,
+      "plane_crossing_cm": null,
+      "physx_contact_cm": 13.340222835540771
+    }
+  ]
+}

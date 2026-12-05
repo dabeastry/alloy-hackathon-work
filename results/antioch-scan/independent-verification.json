@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "invocation_id": "15241746759645669e8e6b35aba6d5a8",
+  "runs": [
+    {
+      "run_id": "b4ef5a44fdce4573b695f930887b48f5",
+      "shard": 0,
+      "sha256": "8679f6e35fe4d5b4a88d7dc175fc8429fa4071888698ba9331d9fbeafcf15d52",
+      "started_utc": "2026-12-05T06:38:15.056212+00:00",
+      "completed_utc": "2026-12-05T06:38:29.478931+00:00"
+    },
+    {
+      "run_id": "3e991554047a4843b4a0a6b9ddfc1041",
+      "shard": 1,
+      "sha256": "ec52f0d1c9712336d52f34a644b93b450b5aac48a72dd4f34ab4f6f3e01fcf64",
+      "started_utc": "2026-12-05T06:32:43.624075+00:00",
+      "completed_utc": "2026-12-05T06:32:58.954627+00:00"
+    },
+    {
+      "run_id": "546af6edb4884e8aa15f1a876de9c496",
+      "shard": 2,
+      "sha256": "e8a138ee9dca681b74aa652a370f2bfde51e55dac0b0d19736fbbba4e5827f0a",
+      "started_utc": "2026-12-05T06:33:09.563575+00:00",
+      "completed_utc": "2026-12-05T06:33:39.152934+00:00"
+    },
+    {
+      "run_id": "74ce0679474743188051cd9d23ad5b3b",
+      "shard": 3,
+      "sha256": "85104cc14092f1f1847cec53be6e7b043c18eb279546b52eee489f33ef383e12",
+      "started_utc": "2026-12-05T06:33:44.689001+00:00",
+      "completed_utc": "2026-12-05T06:38:04.109566+00:00"
+    }
+  ],
+  "scans": 128,
+  "checked_beams": 46080,
+  "max_physx_distance_error_mm": 0.0006370998090119429,
+  "max_warp_distance_error_mm": 0.00436290019098351,
+  "scan_classes": {
+    "rim": 64,
+    "board_only": 32,
+    "miss": 32
+  },
+  "peak_overlapping_cloud_runs": 1
+}

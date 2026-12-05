@@ -1,5 +1,5 @@
 {
-  "source": "Team-reported ping-pong ball bench measurements",
+  "source": "Team-reported revised ping-pong ball bench measurements (52, 49, 29 cm)",
   "servo_start_deg": 132,
   "servo_target_deg": 50,
   "command_update_s": 0.005,
@@ -9,8 +9,8 @@
   "modeled_exit_duration_s": 0.040,
   "assumed_apex_above_release_m": 0.035,
   "observations": [
-    {"delay_s": 0.0, "distance_cm": 41.5},
-    {"delay_s": 0.15, "distance_cm": 37.0},
-    {"delay_s": 0.30, "distance_cm": 13.8}
+    {"delay_s": 0.0, "distance_cm": 52.0},
+    {"delay_s": 0.15, "distance_cm": 49.0},
+    {"delay_s": 0.30, "distance_cm": 29.0}
   ]
 }

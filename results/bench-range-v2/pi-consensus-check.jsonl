@@ -1,0 +1,9 @@
+{"revolution": 1, "valid_bins": 114, "rim_like_evidence": true, "status": "rim_like_arc", "confirmed_rim_like_evidence": null}
+{"revolution": 2, "valid_bins": 114, "rim_like_evidence": true, "status": "rim_like_arc", "confirmed_rim_like_evidence": null}
+{"revolution": 3, "valid_bins": 0, "rim_like_evidence": null, "status": "insufficient_scan", "confirmed_rim_like_evidence": null}
+{"revolution": 4, "valid_bins": 114, "rim_like_evidence": true, "status": "rim_like_arc", "confirmed_rim_like_evidence": null}
+{"revolution": 5, "valid_bins": 114, "rim_like_evidence": true, "status": "rim_like_arc", "confirmed_rim_like_evidence": null}
+{"revolution": 6, "valid_bins": 114, "rim_like_evidence": true, "status": "rim_like_arc", "confirmed_rim_like_evidence": true}
+{"revolution": 7, "valid_bins": 11, "rim_like_evidence": false, "status": "no_rim_evidence", "confirmed_rim_like_evidence": null}
+{"revolution": 8, "valid_bins": 11, "rim_like_evidence": false, "status": "no_rim_evidence", "confirmed_rim_like_evidence": null}
+{"revolution": 9, "valid_bins": 11, "rim_like_evidence": false, "status": "no_rim_evidence", "confirmed_rim_like_evidence": false}

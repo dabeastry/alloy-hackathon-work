@@ -13,7 +13,7 @@ START_SCAN = b"\xa5\x20"
 SCAN_HEADER = bytes.fromhex("a5 5a 05 00 00 40 81")
 
 
-def scan(port, capture=None, revolutions=None):
+def scan(port, capture=None, revolutions=None, *, on_revolution=None, show_points=True):
     try:
         port.write(STOP)
         sleep(0.1)
@@ -25,7 +25,8 @@ def scan(port, capture=None, revolutions=None):
                 f"No valid scan header: {reply.hex(' ') or '(no bytes received)'}"
             )
 
-        print("Scanning. Press Ctrl+C to stop.", flush=True)
+        if show_points:
+            print("Scanning. Press Ctrl+C to stop.", flush=True)
         next_print = 0.0
         completed = 0
         sweep = None
@@ -43,13 +44,18 @@ def scan(port, capture=None, revolutions=None):
             distance_mm = (d0 | (d1 << 8)) / 4
             now = monotonic()
 
-            if capture is not None:
+            if capture is not None or on_revolution is not None:
                 if flags & 1:
                     # A new start bit closes the previous turn and belongs to the next one.
                     marker_unix = time()
                     if sweep is not None:
-                        capture.write(json.dumps(sweep, separators=(",", ":")) + "\n")
-                        capture.flush()
+                        if capture is not None:
+                            capture.write(
+                                json.dumps(sweep, separators=(",", ":")) + "\n"
+                            )
+                            capture.flush()
+                        if on_revolution is not None:
+                            on_revolution(sweep)
                         completed += 1
                         if completed == revolutions:
                             return
@@ -68,12 +74,13 @@ def scan(port, capture=None, revolutions=None):
                         }
                     )
 
-            if distance_mm > 0 and now >= next_print:
+            if show_points and distance_mm > 0 and now >= next_print:
                 print(f"{angle_deg:6.1f} deg  {distance_mm:7.1f} mm", flush=True)
                 next_print = now + 0.2
 
     except KeyboardInterrupt:
-        print("\nScan stopped.")
+        if show_points:
+            print("\nScan stopped.")
     finally:
         port.write(STOP)
 
