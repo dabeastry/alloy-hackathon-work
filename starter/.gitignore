@@ -43,3 +43,4 @@ data/
 # Source models for the uHand scenario
 !/sim/uhand/uhand.urdf
 !/sim/uhand/uhand.usd
+!/sim/assets/robot-finger-attachment.stl
