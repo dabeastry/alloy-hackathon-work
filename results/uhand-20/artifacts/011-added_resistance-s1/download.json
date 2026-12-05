@@ -1,0 +1,27 @@
+{
+  "scenario_run_id": "74ebcb2916ee468bb875bcab3e3f5d9f",
+  "destination": "/home/poen/Projects/alloy_robotics_hackathon/alloy-hackathon-work/results/uhand-20/artifacts/011-added_resistance-s1",
+  "files": [
+    {
+      "artifact": "output",
+      "path": "/home/poen/Projects/alloy_robotics_hackathon/alloy-hackathon-work/results/uhand-20/artifacts/011-added_resistance-s1/output.log",
+      "size_bytes": 22671,
+      "sha256": "126b8d2b143f6c5d05a32f39df0b3b3c0432d3eb2439dac966b2938d61bbc28f",
+      "replaced_size_bytes": null
+    },
+    {
+      "artifact": "telemetry",
+      "path": "/home/poen/Projects/alloy_robotics_hackathon/alloy-hackathon-work/results/uhand-20/artifacts/011-added_resistance-s1/telemetry.rrd",
+      "size_bytes": 4703,
+      "sha256": "d88ff718a971d99a020bd807a6531155f6b2c044d0ffa5cafed70fcdc45919e1",
+      "replaced_size_bytes": null
+    },
+    {
+      "artifact": "replay.json",
+      "path": "/home/poen/Projects/alloy_robotics_hackathon/alloy-hackathon-work/results/uhand-20/artifacts/011-added_resistance-s1/replay.json",
+      "size_bytes": 75288,
+      "sha256": "fd3d095a02b30f1127a0d3fec889c55da6cacf8432937fea79ddd4748e8bbd99",
+      "replaced_size_bytes": null
+    }
+  ]
+}

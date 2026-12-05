@@ -9,3 +9,4 @@ job,test,name,params,seed,run_id,outcome,file,error
 008-weak_servo-s2,replay,weak_servo,"{""effort_scale"": 0.005, ""finger"": ""index""}",2,eb0bd1e20b3044938ff0ad3bb49f18e9,passed,008-weak_servo-s2.json,
 009-weak_servo-s1,replay,weak_servo,"{""effort_scale"": 0.025, ""finger"": ""index""}",1,92e755a17ea24b4bbfb6e3e9dc05d292,passed,009-weak_servo-s1.json,
 010-weak_servo-s2,replay,weak_servo,"{""effort_scale"": 0.025, ""finger"": ""index""}",2,35103f15fc46460ab77217138d7350f1,passed,010-weak_servo-s2.json,
+011-added_resistance-s1,replay,added_resistance,"{""extra_damping"": 0.012, ""finger"": ""index"", ""k_spring"": 0.12}",1,74ebcb2916ee468bb875bcab3e3f5d9f,passed,011-added_resistance-s1.json,

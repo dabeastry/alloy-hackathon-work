@@ -41,33 +41,67 @@
   "target_session_id": null,
   "source_synced": false,
   "parallel": 1,
-  "session_id": null,
-  "session_epoch_at_start": null,
-  "region": null,
+  "session_id": "ses-2SCA3ZFQ1B31DXE36DFTFD0NHG",
+  "session_epoch_at_start": 1,
+  "region": "us-central",
   "invocation_directory": null,
-  "service_generation": null,
-  "process_handle": null,
-  "dispatch_key": null,
-  "exec_request_id": null,
+  "service_generation": 1,
+  "process_handle": "d702379949c30841ade2a5c517ec53d147010553d9c85070",
+  "dispatch_key": "527534951be54d7d12167ce3b10f536b3a134920c3cf0756e7d42e3a182f8ae5",
+  "exec_request_id": "5590b39e71729db9f9f22a45eba863a56789e06a0182da86584f4d4fa5b8cdb7",
   "claim_expires_at": null,
-  "exec_requested_at": null,
-  "envelope_sha256": null,
-  "lease_owner": null,
+  "exec_requested_at": 1796444586206691,
+  "envelope_sha256": "6aec440bf6110525ba841d35841d33b5e941a4b0ca1af2d815fbc4a254c2aab8",
+  "lease_owner": "rome-launch:f3a4758a43f840f79176eb25d30e5407",
   "wait_condition": null,
   "cancel_requested_at": null,
   "failure_kind": null,
-  "phase": "prepared",
-  "outcome": null,
-  "results": {},
-  "progress_sequence": 0,
-  "artifacts": {},
+  "phase": "completed",
+  "outcome": "passed",
+  "results": {
+    "checks": [
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "finite five-finger trajectory"
+      }
+    ],
+    "samples": 111
+  },
+  "progress_sequence": 2,
+  "artifacts": {
+    "output": {
+      "filename": "output.log",
+      "content_type": "text/plain; charset=utf-8",
+      "size_bytes": 22671,
+      "sha256": "126b8d2b143f6c5d05a32f39df0b3b3c0432d3eb2439dac966b2938d61bbc28f",
+      "content_md5": "vyxgJkhdNsFioVS6jzWlsA==",
+      "description": null
+    },
+    "telemetry": {
+      "filename": "74ebcb2916ee468bb875bcab3e3f5d9f.rrd",
+      "content_type": "application/vnd.rerun.rrd",
+      "size_bytes": 4703,
+      "sha256": "d88ff718a971d99a020bd807a6531155f6b2c044d0ffa5cafed70fcdc45919e1",
+      "content_md5": "mBPw+hGcyPGRtI+pZMeJ/A==",
+      "description": null
+    },
+    "replay.json": {
+      "filename": "replay.json",
+      "content_type": "application/json",
+      "size_bytes": 75288,
+      "sha256": "fd3d095a02b30f1127a0d3fec889c55da6cacf8432937fea79ddd4748e8bbd99",
+      "content_md5": "uC9mWWV4cwROL71AIqQM4g==",
+      "description": null
+    }
+  },
   "artifact_reservations": {},
   "error": null,
   "startup_logs": {},
   "stale_services": [],
   "queued_at": 1796444250084813,
-  "started_at": null,
-  "completed_at": null,
-  "recorded_at": 1796444250084813,
-  "row_version": 2
+  "started_at": 1796444589746291,
+  "completed_at": 1796444615414329,
+  "recorded_at": 1796444615414329,
+  "row_version": 13
 }

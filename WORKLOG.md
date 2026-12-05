@@ -274,5 +274,18 @@ Ruff and falling-cube discovery. Saved run `6ba5091d0c474565a4a5a80b3e40fd58`
 passed 2/2 checks and matched 2/2 artifact hashes. The first sandboxed attempt
 passed 10 tests and could not open localhost sockets for six teleop tests.
 The staged diff check passed with `core.whitespace=cr-at-eol` for the generated
-CSV. Stage the full working tree, commit the simulation work and saved results,
-then run `git push origin main` and verify the remote branch points at the commit.
+CSV. `git add -A` and `git commit` captured the simulation work and saved
+results in `5b08e3e`. `git push origin main` succeeded, and local `HEAD`
+matched `origin/main`. The viewer and sweep checkpoint below arrived during
+the push. Commit and push that checkpoint, then verify the working tree.
+
+The second viewer run completed with 1/1 check and the same 18.044-degree
+maximum before the user's stop request reached the runner. From `starter/`,
+`uv run --no-sync antioch scenario cancel 2e87c7ce41794c8a882b3f2ba4ca4713
+--json` confirmed terminal state. Raw `results/uhand-live-again-cancel.json`.
+The first local sweep monitor exited with signal 15 after 10/20 passes.
+Reran the original command with the same `uhand-20` sweep ID and saved plan.
+Completed run IDs were reused. The queued resistance run is
+`74ebcb2916ee468bb875bcab3e3f5d9f`. Resume log is
+`results/uhand-20-resume.log`. Next finish all 20 rows, verify bytes and
+generate the eight-panel plot.
