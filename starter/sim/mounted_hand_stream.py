@@ -54,12 +54,17 @@ def add_geometry(stage, path, kind, size, vertices=None, faces=None):
 def mounted_hand_stream(
     run: antioch.ScenarioRun, view_seconds: int = antioch.param(600, ge=5, le=720)
 ) -> None:
+    play_archive(run, view_seconds, "mounted_stream.npz")
+
+
+def play_archive(run, view_seconds, filename):
+    """Render world-space recordings at their declared playback pace."""
     from isaacsim.core.utils.viewports import set_camera_view
     from pxr import Gf, Sdf, UsdGeom, UsdLux
 
     world = antioch.world()
     stage = antioch.stage()
-    asset = Path(__file__).resolve().parent / "assets" / "mounted_stream.npz"
+    asset = Path(__file__).resolve().parent / "assets" / filename
     UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.z)
     UsdGeom.SetStageMetersPerUnit(stage, 1.0)
     scene = "/World/MountedHand"
@@ -76,23 +81,45 @@ def mounted_hand_stream(
         colors, sizes = archive["rgba"], archive["size"]
         pos, rot = archive["positions"], archive["quats"]
         fps = float(archive["fps"].item())
-        delays = (
-            archive["preset_delays_s"].tolist()
-            if "preset_delays_s" in archive
-            else [float(archive["preset_delay_s"])]
-        )
-        starts = archive["preset_start_frames"].tolist() if "preset_start_frames" in archive else [0]
-        bench_ranges = archive["bench_ranges_cm"].tolist() if "bench_ranges_cm" in archive else []
-        provenance = {key: str(archive[key].item()) for key in ("source", "cloud_run_id", "flight_sha256")}
-        if (
-            len(starts) != len(delays)
-            or not starts
-            or starts[0] != 0
-            or starts[-1] >= len(pos)
-            or any(a >= b for a, b in pairwise(starts))
-            or (bench_ranges and len(bench_ranges) != len(delays))
-        ):
-            raise ValueError("Invalid stream segment boundaries or bench measurements")
+        goal_demo = "shot_starts" in archive
+        if goal_demo:
+            starts = archive["shot_starts"].tolist()
+            yaws = np.asarray(archive["yaw_deg"], dtype=float)
+            if len(starts) != len(yaws) or not np.isfinite(yaws).all() or np.any(np.abs(yaws) > 45.0001):
+                raise ValueError("Invalid shot yaw metadata")
+            speed = 1.0
+            segments = [f"Shot {i + 1}/{len(starts)}" for i in range(len(starts))]
+            details = {
+                "seed": int(archive["seed"].item()),
+                "shot_count": len(starts),
+                "yaw_deg": yaws.tolist(),
+                "yaw_range_deg": [float(yaws.min()), float(yaws.max())],
+                "shot_starts": starts,
+            }
+        else:
+            delays = (
+                archive["preset_delays_s"].tolist()
+                if "preset_delays_s" in archive
+                else [float(archive["preset_delay_s"])]
+            )
+            starts = archive["preset_start_frames"].tolist() if "preset_start_frames" in archive else [0]
+            bench_ranges = archive["bench_ranges_cm"].tolist() if "bench_ranges_cm" in archive else []
+            if len(starts) != len(delays) or (bench_ranges and len(bench_ranges) != len(delays)):
+                raise ValueError("Invalid stream segment metadata")
+            speed = 0.5
+            segments = [f"Playing recorded {delay:g} s preset" for delay in delays]
+            details = {
+                "preset_delays_s": delays,
+                "preset_start_frames": starts,
+                "bench_ranges_cm": bench_ranges,
+            }
+        provenance = {
+            key: str(archive[key].item())
+            for key in ("source", "cloud_run_id", "flight_sha256")
+            if key in archive
+        }
+        if not starts or starts[0] != 0 or starts[-1] >= len(pos) or any(a >= b for a, b in pairwise(starts)):
+            raise ValueError("Invalid stream segment boundaries")
         if (
             len(pos) < 2
             or pos.shape != (len(pos), len(names), 3)
@@ -135,20 +162,18 @@ def mounted_hand_stream(
     lo, hi = points.min(axis=0), points.max(axis=0)
     target = (lo + hi) / 2
     span = max(float(hi[0] - lo[0]), float(hi[1] - lo[1]), 1.5 * float(hi[2] - lo[2]), 0.38)
-    eye = target + span * np.array([0.20, -1.65, 0.63])
+    eye = target + span * np.array([0.55, -1.55, 1.28] if goal_demo else [0.20, -1.65, 0.63])
     set_camera_view(eye=eye.tolist(), target=target.tolist())
     world.step(render=True)
     run.add_results(
         {
             "viewport_ready": True,
             **provenance,
-            "preset_delays_s": delays,
-            "preset_start_frames": starts,
-            "bench_ranges_cm": bench_ranges,
+            **details,
             "geoms": len(ops),
             "frames": len(pos),
             "fps": fps,
-            "playback_speed": 0.5,
+            "playback_speed": speed,
             "asset": asset.name,
         }
     )
@@ -163,11 +188,10 @@ def mounted_hand_stream(
     while monotonic() - start < view_seconds:
         run.raise_if_cancelled()
         now = monotonic()
-        frame = int((now - start) * fps * 0.5) % len(pos)
+        frame = int((now - start) * fps * speed) % len(pos)
         segment = int(np.searchsorted(starts, frame, side="right") - 1)
         if segment != last_segment:
-            bench = f", measured {bench_ranges[segment]:g} cm to first floor contact" if bench_ranges else ""
-            print(f"Playing recorded {delays[segment]:g} s preset{bench}", flush=True)
+            print(segments[segment], flush=True)
             last_segment = segment
         if frame != last_frame:
             apply(frame, indices)

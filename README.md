@@ -1,5 +1,15 @@
 # Alloy hackathon | team handoff
 
+## Random hoop screen recording
+
+[Play the 14-second MP4](results/goal-demo/demo.mp4). In each of three scenes the goal drops and settles, the mounted fingers rotate about the base, and the ball passes through the ring. The demo chooses seeded virtual placements along prerecorded flight paths. The same sequence loops in Mission Control. Each recorded yaw stays within ±45°. The simulation is scripted and uses no reinforcement learning or hardware input. [Independent timing and clearance checks](results/goal-demo/check.json)
+
+Launch the online version from the repository root:
+
+```bash
+(cd starter && uv run --locked antioch scenario run goal_show --stream --set view_seconds=600 --timeout 15m --detach)
+```
+
 ## Live hand on Antioch and Pi ring check
 
 Open the active session's **sim** viewer in Mission Control. The online Isaac viewport loops a recorded sequence of the actual mounted fingers, bucket, ball and hoop. It includes the hand motion through release and the recorded Antioch ball flight. The bundled archive currently shows the earlier 0.15 s recording. The exporter supports a three-preset cycle when given a new verified cloud recording. The team measured 52, 49 and 29 cm, respectively, from below release to first floor touch. Each clip replays a fixed trial. To launch another ten-minute session after the current one ends, run this from the repo root.

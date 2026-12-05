@@ -424,3 +424,9 @@ Rebuilt the Pi bundle with the new calibration under --bench-presets and an opti
 ## GitHub handoff on push-current-work
 
 The requested random-hoop turn-and-throw behavior is absent from this snapshot. The project includes the mounted-hand replay, passive Pi observer, three revised fixed-preset measurements and their checked simulation results. No Pi hardware was contacted or driven. Publish on the existing push-current-work branch and verify its remote commit against HEAD.
+
+## Randomized goal-drop, turn and shot demo
+
+Generated three screen-recordable virtual scenes with seed 3345644082. The hoop is placed at a descending point on one of the three recorded fixed-preset Antioch flights, the scene is rotated to a sampled yaw in each of three sectors, and only the mounted arm turns after the goal settles. This is a staged replay for the hackathon, independent of real lidar, GPIO and reinforcement learning. The step sequence and resulting world poses are in starter/sim/assets/goal_show.npz. Input flight run 2228b6d49e0d4604b68a73761554b48a.
+
+From repo root, ran `uv run --no-project --with mujoco==3.17.0 python prep/export_mounted_stream.py results/bench-range-v2/flight/2228b6d49e0d4604b68a73761554b48a/flight_batch.json /tmp/alloy-goal-source.npz --all-presets` then `python3 prep/build_goal_show.py /tmp/alloy-goal-source.npz starter/sim/assets/goal_show.npz --seed 3345644082` (the results copy was verified byte-for-byte). Exported 712 frames at 50 Hz. Independently checked 33/33 conditions including drop before turn before release, stationary pivot, and full sphere/rim clearance. Actual yaw −32.577°, +33.814°, +12.274°. Minimum full-sphere clearance 1.494 mm. Hash and per-shot evidence in results/goal-demo/check.json. MP4 from the identical pose archive is in results/goal-demo/demo.mp4. Next action is to confirm viewport_ready in Antioch, open the live session and preserve the on-screen recording.

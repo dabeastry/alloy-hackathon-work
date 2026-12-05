@@ -1,0 +1,77 @@
+{
+  "recording_sha256": "bdd88cb0fd2a62ae6d946987aa173572d343ac415422daa1f4db3451b3b100b5",
+  "seed": 3345644082,
+  "shots": [
+    {
+      "shot": 1,
+      "turn_deg": -32.577,
+      "descending_transit": {
+        "crossing_frame_relative": 22.4432710765968,
+        "centre_offset_mm": 1.2750086539395607e-05,
+        "full_sphere_clearance_mm": 3.6775885319015966
+      },
+      "checks": {
+        "goal_dropped": true,
+        "goal_settled_before_turn": true,
+        "aperture_matches_labeled_goal": true,
+        "stationary_base": true,
+        "arm_waited_for_drop": true,
+        "arm_turned_before_release": true,
+        "yaw_within_range": true,
+        "yaw_matches_recorded_pose": true,
+        "ball_seated_during_turn": true,
+        "ball_rises_after_release": true,
+        "whole_ball_passed_down": true
+      },
+      "passed": true
+    },
+    {
+      "shot": 2,
+      "turn_deg": 33.814,
+      "descending_transit": {
+        "crossing_frame_relative": 22.032574980396934,
+        "centre_offset_mm": 1.5428828045924687e-05,
+        "full_sphere_clearance_mm": 12.562653748934984
+      },
+      "checks": {
+        "goal_dropped": true,
+        "goal_settled_before_turn": true,
+        "aperture_matches_labeled_goal": true,
+        "stationary_base": true,
+        "arm_waited_for_drop": true,
+        "arm_turned_before_release": true,
+        "yaw_within_range": true,
+        "yaw_matches_recorded_pose": true,
+        "ball_seated_during_turn": true,
+        "ball_rises_after_release": true,
+        "whole_ball_passed_down": true
+      },
+      "passed": true
+    },
+    {
+      "shot": 3,
+      "turn_deg": 12.274,
+      "descending_transit": {
+        "crossing_frame_relative": 21.99825939571889,
+        "centre_offset_mm": 6.997487746210446e-06,
+        "full_sphere_clearance_mm": 1.4944278184778805
+      },
+      "checks": {
+        "goal_dropped": true,
+        "goal_settled_before_turn": true,
+        "aperture_matches_labeled_goal": true,
+        "stationary_base": true,
+        "arm_waited_for_drop": true,
+        "arm_turned_before_release": true,
+        "yaw_within_range": true,
+        "yaw_matches_recorded_pose": true,
+        "ball_seated_during_turn": true,
+        "ball_rises_after_release": true,
+        "whole_ball_passed_down": true
+      },
+      "passed": true
+    }
+  ],
+  "distinct_goals": 3,
+  "passed": true
+}
