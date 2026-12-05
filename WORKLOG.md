@@ -289,3 +289,6 @@ Completed run IDs were reused. The queued resistance run is
 `74ebcb2916ee468bb875bcab3e3f5d9f`. Resume log is
 `results/uhand-20-resume.log`. Next finish all 20 rows, verify bytes and
 generate the eight-panel plot.
+
+## Middle-finger bucket and hoop CAD
+Placed the team's three hoop assembly STLs in cad/ beside robot-finger-attachment.stl. The two supplied photos in cad/mounting-photos/ show the bucket and its mounting on the uHand. Team-reported pivot-to-ball-centre distances are 92 mm with the finger horizontal and 101 mm with it vertical. The ball initially rides in the bucket and its release point varies with speed. These are bench observations for a future model update. The existing bare-finger replay predates the attachment. Verified four binary STL triangle counts and decoded both PNGs from the repository root. Next action: inspect the CAD assembly and compare a simulated release to a measured trial.
