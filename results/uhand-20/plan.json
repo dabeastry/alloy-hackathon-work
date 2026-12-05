@@ -1,0 +1,1722 @@
+[
+  {
+    "name": "001-none-s1",
+    "test": "replay",
+    "replay": {
+      "run_name": "001-none-s1",
+      "command_trace": [
+        {
+          "t": 0.0,
+          "angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.2,
+          "angles": [
+            45,
+            55,
+            50,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.78,
+          "angles": [
+            0,
+            12,
+            0,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1.04,
+          "angles": [
+            30,
+            65,
+            0,
+            15,
+            25,
+            0
+          ]
+        },
+        {
+          "t": 1.78,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2.2,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "fault": {
+        "name": "none",
+        "params": {}
+      },
+      "hand_params_override": {},
+      "seed": 1,
+      "record_video": false
+    },
+    "invocation_id": "76002df333f240759edbc631581f6308"
+  },
+  {
+    "name": "002-none-s2",
+    "test": "replay",
+    "replay": {
+      "run_name": "002-none-s2",
+      "command_trace": [
+        {
+          "t": 0.0,
+          "angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.2,
+          "angles": [
+            45,
+            55,
+            50,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.78,
+          "angles": [
+            0,
+            12,
+            0,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1.04,
+          "angles": [
+            30,
+            65,
+            0,
+            15,
+            25,
+            0
+          ]
+        },
+        {
+          "t": 1.78,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2.2,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "fault": {
+        "name": "none",
+        "params": {}
+      },
+      "hand_params_override": {},
+      "seed": 2,
+      "record_video": false
+    },
+    "invocation_id": "ac867045f9cc410ab1ef262b403e22af"
+  },
+  {
+    "name": "003-blocked_finger-s1",
+    "test": "replay",
+    "replay": {
+      "run_name": "003-blocked_finger-s1",
+      "command_trace": [
+        {
+          "t": 0.0,
+          "angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.2,
+          "angles": [
+            45,
+            55,
+            50,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.78,
+          "angles": [
+            0,
+            12,
+            0,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1.04,
+          "angles": [
+            30,
+            65,
+            0,
+            15,
+            25,
+            0
+          ]
+        },
+        {
+          "t": 1.78,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2.2,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "fault": {
+        "name": "blocked_finger",
+        "params": {
+          "finger": "index",
+          "stop_angle": 18
+        }
+      },
+      "hand_params_override": {},
+      "seed": 1,
+      "record_video": false
+    },
+    "invocation_id": "9f4337f7a2a3444a8b3a13dfe42aacee"
+  },
+  {
+    "name": "004-blocked_finger-s2",
+    "test": "replay",
+    "replay": {
+      "run_name": "004-blocked_finger-s2",
+      "command_trace": [
+        {
+          "t": 0.0,
+          "angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.2,
+          "angles": [
+            45,
+            55,
+            50,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.78,
+          "angles": [
+            0,
+            12,
+            0,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1.04,
+          "angles": [
+            30,
+            65,
+            0,
+            15,
+            25,
+            0
+          ]
+        },
+        {
+          "t": 1.78,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2.2,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "fault": {
+        "name": "blocked_finger",
+        "params": {
+          "finger": "index",
+          "stop_angle": 18
+        }
+      },
+      "hand_params_override": {},
+      "seed": 2,
+      "record_video": false
+    },
+    "invocation_id": "2316c8ec5d94462697436e6f0dd7e851"
+  },
+  {
+    "name": "005-unpowered_servo-s1",
+    "test": "replay",
+    "replay": {
+      "run_name": "005-unpowered_servo-s1",
+      "command_trace": [
+        {
+          "t": 0.0,
+          "angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.2,
+          "angles": [
+            45,
+            55,
+            50,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.78,
+          "angles": [
+            0,
+            12,
+            0,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1.04,
+          "angles": [
+            30,
+            65,
+            0,
+            15,
+            25,
+            0
+          ]
+        },
+        {
+          "t": 1.78,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2.2,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "fault": {
+        "name": "unpowered_servo",
+        "params": {
+          "finger": "index"
+        }
+      },
+      "hand_params_override": {},
+      "seed": 1,
+      "record_video": false
+    },
+    "invocation_id": "a5d1179d74e646a28133749573ae63fe"
+  },
+  {
+    "name": "006-unpowered_servo-s2",
+    "test": "replay",
+    "replay": {
+      "run_name": "006-unpowered_servo-s2",
+      "command_trace": [
+        {
+          "t": 0.0,
+          "angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.2,
+          "angles": [
+            45,
+            55,
+            50,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.78,
+          "angles": [
+            0,
+            12,
+            0,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1.04,
+          "angles": [
+            30,
+            65,
+            0,
+            15,
+            25,
+            0
+          ]
+        },
+        {
+          "t": 1.78,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2.2,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "fault": {
+        "name": "unpowered_servo",
+        "params": {
+          "finger": "index"
+        }
+      },
+      "hand_params_override": {},
+      "seed": 2,
+      "record_video": false
+    },
+    "invocation_id": "9b8de0483abb4dad976b389d0f55d1c2"
+  },
+  {
+    "name": "007-weak_servo-s1",
+    "test": "replay",
+    "replay": {
+      "run_name": "007-weak_servo-s1",
+      "command_trace": [
+        {
+          "t": 0.0,
+          "angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.2,
+          "angles": [
+            45,
+            55,
+            50,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.78,
+          "angles": [
+            0,
+            12,
+            0,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1.04,
+          "angles": [
+            30,
+            65,
+            0,
+            15,
+            25,
+            0
+          ]
+        },
+        {
+          "t": 1.78,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2.2,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "fault": {
+        "name": "weak_servo",
+        "params": {
+          "finger": "index",
+          "effort_scale": 0.005
+        }
+      },
+      "hand_params_override": {},
+      "seed": 1,
+      "record_video": false
+    },
+    "invocation_id": "3d9c0f835ae044f88908bde1a1027efc"
+  },
+  {
+    "name": "008-weak_servo-s2",
+    "test": "replay",
+    "replay": {
+      "run_name": "008-weak_servo-s2",
+      "command_trace": [
+        {
+          "t": 0.0,
+          "angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.2,
+          "angles": [
+            45,
+            55,
+            50,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.78,
+          "angles": [
+            0,
+            12,
+            0,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1.04,
+          "angles": [
+            30,
+            65,
+            0,
+            15,
+            25,
+            0
+          ]
+        },
+        {
+          "t": 1.78,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2.2,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "fault": {
+        "name": "weak_servo",
+        "params": {
+          "finger": "index",
+          "effort_scale": 0.005
+        }
+      },
+      "hand_params_override": {},
+      "seed": 2,
+      "record_video": false
+    },
+    "invocation_id": "7b17c515d9bc486d875a8046ad2c4daa"
+  },
+  {
+    "name": "009-weak_servo-s1",
+    "test": "replay",
+    "replay": {
+      "run_name": "009-weak_servo-s1",
+      "command_trace": [
+        {
+          "t": 0.0,
+          "angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.2,
+          "angles": [
+            45,
+            55,
+            50,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.78,
+          "angles": [
+            0,
+            12,
+            0,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1.04,
+          "angles": [
+            30,
+            65,
+            0,
+            15,
+            25,
+            0
+          ]
+        },
+        {
+          "t": 1.78,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2.2,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "fault": {
+        "name": "weak_servo",
+        "params": {
+          "finger": "index",
+          "effort_scale": 0.025
+        }
+      },
+      "hand_params_override": {},
+      "seed": 1,
+      "record_video": false
+    },
+    "invocation_id": "79385ca11dc4496b8ee73bd85942e2bf"
+  },
+  {
+    "name": "010-weak_servo-s2",
+    "test": "replay",
+    "replay": {
+      "run_name": "010-weak_servo-s2",
+      "command_trace": [
+        {
+          "t": 0.0,
+          "angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.2,
+          "angles": [
+            45,
+            55,
+            50,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.78,
+          "angles": [
+            0,
+            12,
+            0,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1.04,
+          "angles": [
+            30,
+            65,
+            0,
+            15,
+            25,
+            0
+          ]
+        },
+        {
+          "t": 1.78,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2.2,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "fault": {
+        "name": "weak_servo",
+        "params": {
+          "finger": "index",
+          "effort_scale": 0.025
+        }
+      },
+      "hand_params_override": {},
+      "seed": 2,
+      "record_video": false
+    },
+    "invocation_id": "da4d718aac2744eb8c51489c2d905d0b"
+  },
+  {
+    "name": "011-added_resistance-s1",
+    "test": "replay",
+    "replay": {
+      "run_name": "011-added_resistance-s1",
+      "command_trace": [
+        {
+          "t": 0.0,
+          "angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.2,
+          "angles": [
+            45,
+            55,
+            50,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.78,
+          "angles": [
+            0,
+            12,
+            0,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1.04,
+          "angles": [
+            30,
+            65,
+            0,
+            15,
+            25,
+            0
+          ]
+        },
+        {
+          "t": 1.78,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2.2,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "fault": {
+        "name": "added_resistance",
+        "params": {
+          "finger": "index",
+          "k_spring": 0.12,
+          "extra_damping": 0.012
+        }
+      },
+      "hand_params_override": {},
+      "seed": 1,
+      "record_video": false
+    },
+    "invocation_id": "88e62ae643df47f6a7af7cc90f89da10"
+  },
+  {
+    "name": "012-added_resistance-s2",
+    "test": "replay",
+    "replay": {
+      "run_name": "012-added_resistance-s2",
+      "command_trace": [
+        {
+          "t": 0.0,
+          "angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.2,
+          "angles": [
+            45,
+            55,
+            50,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.78,
+          "angles": [
+            0,
+            12,
+            0,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1.04,
+          "angles": [
+            30,
+            65,
+            0,
+            15,
+            25,
+            0
+          ]
+        },
+        {
+          "t": 1.78,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2.2,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "fault": {
+        "name": "added_resistance",
+        "params": {
+          "finger": "index",
+          "k_spring": 0.12,
+          "extra_damping": 0.012
+        }
+      },
+      "hand_params_override": {},
+      "seed": 2,
+      "record_video": false
+    },
+    "invocation_id": "587953f73aab4701a9e4b39a20fef2e4"
+  },
+  {
+    "name": "013-dropped_commands-s1",
+    "test": "replay",
+    "replay": {
+      "run_name": "013-dropped_commands-s1",
+      "command_trace": [
+        {
+          "t": 0.0,
+          "angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.2,
+          "angles": [
+            45,
+            55,
+            50,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.78,
+          "angles": [
+            0,
+            12,
+            0,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1.04,
+          "angles": [
+            30,
+            65,
+            0,
+            15,
+            25,
+            0
+          ]
+        },
+        {
+          "t": 1.78,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2.2,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "fault": {
+        "name": "dropped_commands",
+        "params": {
+          "rate": 0.86,
+          "finger": "all"
+        }
+      },
+      "hand_params_override": {},
+      "seed": 1,
+      "record_video": false
+    },
+    "invocation_id": "00370998975d44c1864fe921a4b94715"
+  },
+  {
+    "name": "014-dropped_commands-s2",
+    "test": "replay",
+    "replay": {
+      "run_name": "014-dropped_commands-s2",
+      "command_trace": [
+        {
+          "t": 0.0,
+          "angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.2,
+          "angles": [
+            45,
+            55,
+            50,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.78,
+          "angles": [
+            0,
+            12,
+            0,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1.04,
+          "angles": [
+            30,
+            65,
+            0,
+            15,
+            25,
+            0
+          ]
+        },
+        {
+          "t": 1.78,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2.2,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "fault": {
+        "name": "dropped_commands",
+        "params": {
+          "rate": 0.86,
+          "finger": "all"
+        }
+      },
+      "hand_params_override": {},
+      "seed": 2,
+      "record_video": false
+    },
+    "invocation_id": "17ffc680b56947dfa96f28b685265caf"
+  },
+  {
+    "name": "015-latency_increase-s1",
+    "test": "replay",
+    "replay": {
+      "run_name": "015-latency_increase-s1",
+      "command_trace": [
+        {
+          "t": 0.0,
+          "angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.2,
+          "angles": [
+            45,
+            55,
+            50,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.78,
+          "angles": [
+            0,
+            12,
+            0,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1.04,
+          "angles": [
+            30,
+            65,
+            0,
+            15,
+            25,
+            0
+          ]
+        },
+        {
+          "t": 1.78,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2.2,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "fault": {
+        "name": "latency_increase",
+        "params": {
+          "ms": 180
+        }
+      },
+      "hand_params_override": {},
+      "seed": 1,
+      "record_video": false
+    },
+    "invocation_id": "51ecf948b1c64db9a0ed9364d026fdb9"
+  },
+  {
+    "name": "016-latency_increase-s2",
+    "test": "replay",
+    "replay": {
+      "run_name": "016-latency_increase-s2",
+      "command_trace": [
+        {
+          "t": 0.0,
+          "angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.2,
+          "angles": [
+            45,
+            55,
+            50,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.78,
+          "angles": [
+            0,
+            12,
+            0,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1.04,
+          "angles": [
+            30,
+            65,
+            0,
+            15,
+            25,
+            0
+          ]
+        },
+        {
+          "t": 1.78,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2.2,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "fault": {
+        "name": "latency_increase",
+        "params": {
+          "ms": 180
+        }
+      },
+      "hand_params_override": {},
+      "seed": 2,
+      "record_video": false
+    },
+    "invocation_id": "a93a6d07e554467eb9dd8565ae42e467"
+  },
+  {
+    "name": "017-wiring_swap-s1",
+    "test": "replay",
+    "replay": {
+      "run_name": "017-wiring_swap-s1",
+      "command_trace": [
+        {
+          "t": 0.0,
+          "angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.2,
+          "angles": [
+            45,
+            55,
+            50,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.78,
+          "angles": [
+            0,
+            12,
+            0,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1.04,
+          "angles": [
+            30,
+            65,
+            0,
+            15,
+            25,
+            0
+          ]
+        },
+        {
+          "t": 1.78,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2.2,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "fault": {
+        "name": "wiring_swap",
+        "params": {
+          "ch_a": 0,
+          "ch_b": 3
+        }
+      },
+      "hand_params_override": {},
+      "seed": 1,
+      "record_video": false
+    },
+    "invocation_id": "90cfd0c02a4c4943b7ea6483219b37ca"
+  },
+  {
+    "name": "018-wiring_swap-s2",
+    "test": "replay",
+    "replay": {
+      "run_name": "018-wiring_swap-s2",
+      "command_trace": [
+        {
+          "t": 0.0,
+          "angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.2,
+          "angles": [
+            45,
+            55,
+            50,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.78,
+          "angles": [
+            0,
+            12,
+            0,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1.04,
+          "angles": [
+            30,
+            65,
+            0,
+            15,
+            25,
+            0
+          ]
+        },
+        {
+          "t": 1.78,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2.2,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "fault": {
+        "name": "wiring_swap",
+        "params": {
+          "ch_a": 0,
+          "ch_b": 3
+        }
+      },
+      "hand_params_override": {},
+      "seed": 2,
+      "record_video": false
+    },
+    "invocation_id": "1e204a534e554bd78f537339b71e8d4c"
+  },
+  {
+    "name": "019-camera_shift-s1",
+    "test": "replay",
+    "replay": {
+      "run_name": "019-camera_shift-s1",
+      "command_trace": [
+        {
+          "t": 0.0,
+          "angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.2,
+          "angles": [
+            45,
+            55,
+            50,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.78,
+          "angles": [
+            0,
+            12,
+            0,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1.04,
+          "angles": [
+            30,
+            65,
+            0,
+            15,
+            25,
+            0
+          ]
+        },
+        {
+          "t": 1.78,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2.2,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "fault": {
+        "name": "camera_shift",
+        "params": {
+          "dx": 0.025,
+          "dy": 0,
+          "dz": 0,
+          "droll": 0,
+          "dpitch": 0,
+          "dyaw": 5
+        }
+      },
+      "hand_params_override": {},
+      "seed": 1,
+      "record_video": false
+    },
+    "invocation_id": "b6b70740281941edaea131e82df7d24c"
+  },
+  {
+    "name": "020-camera_shift-s2",
+    "test": "replay",
+    "replay": {
+      "run_name": "020-camera_shift-s2",
+      "command_trace": [
+        {
+          "t": 0.0,
+          "angles": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.2,
+          "angles": [
+            45,
+            55,
+            50,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 0.78,
+          "angles": [
+            0,
+            12,
+            0,
+            55,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 1.04,
+          "angles": [
+            30,
+            65,
+            0,
+            15,
+            25,
+            0
+          ]
+        },
+        {
+          "t": 1.78,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "t": 2.2,
+          "angles": [
+            5,
+            0,
+            35,
+            10,
+            0,
+            0
+          ]
+        }
+      ],
+      "fault": {
+        "name": "camera_shift",
+        "params": {
+          "dx": 0.025,
+          "dy": 0,
+          "dz": 0,
+          "droll": 0,
+          "dpitch": 0,
+          "dyaw": 5
+        }
+      },
+      "hand_params_override": {},
+      "seed": 2,
+      "record_video": false
+    },
+    "invocation_id": "b86e93d0d8dc4721895ad7b5d5295959"
+  }
+]

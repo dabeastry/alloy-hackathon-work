@@ -1,0 +1,34 @@
+{
+  "scenario_run_id": "8a4b432d6af242609328c6ff2c74d6e2",
+  "destination": "../results/uhand-video",
+  "files": [
+    {
+      "artifact": "output",
+      "path": "../results/uhand-video/output.log",
+      "size_bytes": 22962,
+      "sha256": "66fcb48c494b4f62ad419d45748839710904cf7b5805571655cb7d8ca0e13fcc",
+      "replaced_size_bytes": null
+    },
+    {
+      "artifact": "telemetry",
+      "path": "../results/uhand-video/telemetry.rrd",
+      "size_bytes": 4703,
+      "sha256": "f592e85d4546bfb0594619e5d3f83d5108f5fabdc8a12468283aa8b5b8e72cea",
+      "replaced_size_bytes": null
+    },
+    {
+      "artifact": "replay.gif",
+      "path": "../results/uhand-video/replay.gif",
+      "size_bytes": 632937,
+      "sha256": "612b039874c5f16acb4e02e1b44f356d9256bff7c846b76be7232226eb27df7d",
+      "replaced_size_bytes": null
+    },
+    {
+      "artifact": "replay.json",
+      "path": "../results/uhand-video/replay.json",
+      "size_bytes": 62236,
+      "sha256": "1ba57ccce29c72657290620ccb145ccdf1fd21c0cc9e291d644374cdb0d05a5c",
+      "replaced_size_bytes": null
+    }
+  ]
+}

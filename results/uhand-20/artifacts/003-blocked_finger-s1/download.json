@@ -1,0 +1,27 @@
+{
+  "scenario_run_id": "85536ee2090f43de9f355a09eb875672",
+  "destination": "/home/poen/Projects/alloy_robotics_hackathon/alloy-hackathon-work/results/uhand-20/artifacts/003-blocked_finger-s1",
+  "files": [
+    {
+      "artifact": "output",
+      "path": "/home/poen/Projects/alloy_robotics_hackathon/alloy-hackathon-work/results/uhand-20/artifacts/003-blocked_finger-s1/output.log",
+      "size_bytes": 22671,
+      "sha256": "71b08796399347d80708097934a54515dc2af9e1607b807a24ffaba7c884faa7",
+      "replaced_size_bytes": null
+    },
+    {
+      "artifact": "telemetry",
+      "path": "/home/poen/Projects/alloy_robotics_hackathon/alloy-hackathon-work/results/uhand-20/artifacts/003-blocked_finger-s1/telemetry.rrd",
+      "size_bytes": 4705,
+      "sha256": "88dc32150b4812f2f069ecaa0dcc8f8227d8992c99f4ceffa91516960ecbfcec",
+      "replaced_size_bytes": null
+    },
+    {
+      "artifact": "replay.json",
+      "path": "/home/poen/Projects/alloy_robotics_hackathon/alloy-hackathon-work/results/uhand-20/artifacts/003-blocked_finger-s1/replay.json",
+      "size_bytes": 75330,
+      "sha256": "2726c4f49d159400a9a2d5a8945a2b5948edd6ebc1d32c8e14183f98cbc315f2",
+      "replaced_size_bytes": null
+    }
+  ]
+}

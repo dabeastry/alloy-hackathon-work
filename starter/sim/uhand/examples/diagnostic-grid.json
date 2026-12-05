@@ -1,0 +1,9 @@
+{
+  "max_concurrency": 1,
+  "poll_seconds": 4,
+  "seeds": [1],
+  "hypotheses": [
+    {"name": "blocked_finger", "params": {"finger": ["index"], "stop_angle": [18]}},
+    {"name": "unpowered_servo", "params": {"finger": ["index"]}}
+  ]
+}

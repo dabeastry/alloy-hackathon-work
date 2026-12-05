@@ -1,0 +1,22 @@
+# Provisional bench-fit values. Angles are degrees, force-drive units are SI per radian.
+channel_mapping: [0, 1, 2, 3, 4]
+linkage: [1.0, 1.0, 0.8]
+actuator:
+  latency_ms: 0
+  drop_rate: 0
+  deadband_deg: 0
+  backlash_deg: 0
+  offset_deg: 0
+  gain: 1
+  max_speed_deg_s: 480
+  max_flex_deg: 75
+  stiffness: 0.12
+  damping: 0.006
+  effort_limit: 0.12
+fingers: {}  # e.g. index: {offset_deg: 2, latency_ms: 20}
+camera:
+  position: [0.23, -0.16, 0.29]
+  target: [0.042, -0.01, 0.021]
+  resolution: [640, 480]
+  focal_length_m: 0.034
+  horizontal_aperture_m: 0.036

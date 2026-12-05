@@ -37,6 +37,7 @@ and an example conversion prompt.
 | Goal | Start with |
 | --- | --- |
 | Run a simulation without hardware | [Starter setup](docs/onboarding.md#run-the-hackathon-starter) and `sim/smoke.py` |
+| Test Allegro Hand finger motion locally | [Local MuJoCo example](#test-an-allegro-hand-locally) |
 | Control a simulated SO-101 from a physical leader | [Optional SO-101 guide](docs/so101.md) |
 | Collect demonstrations or explore training | [Data and training](docs/data-and-training.md) |
 | Find simulator and robot APIs | [External documentation](docs/resources.md#external-documentation) |
@@ -47,3 +48,48 @@ and an example conversion prompt.
 The examples pin Python 3.12, Antioch 0.6.21, Isaac Sim 6.0.1, and optional
 LeRobot 0.6.1. Keep downloaded assets, credentials, and generated data out of
 commits; see [sources and asset usage](UPSTREAM.md).
+
+## Test an Allegro Hand locally
+
+From `starter/`, download the right-hand model and run the finger check:
+
+```bash
+uv run examples/local_mujoco/allegro_hand.py --download
+```
+
+The example uses MuJoCo 3.8.0 and downloads the right-hand scene, meshes, and
+BSD-2-Clause license from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/da76818e269b82289eba39808e2fb91d679d6994/wonik_allegro)
+into the ignored `models/wonik_allegro/` directory. The check commands the
+index finger's proximal joint to 0.40 rad and prints the measured angle.
+On later runs, omit `--download`. Add `--view` on a graphical desktop to open
+the interactive viewer after the check. On Linux the example selects NVIDIA
+PRIME offload for OpenGL rendering. Standard MuJoCo still computes physics on
+the CPU.
+
+To grip or throw a ball with four fingers, run one of these commands:
+
+```bash
+uv run examples/local_mujoco/allegro_hand.py --hold --view
+uv run examples/local_mujoco/allegro_hand.py --throw --view
+```
+
+This local scene adds a simulated little finger to the stock Allegro hand and
+spaces the four fingers evenly. The middle and ring fingers lift under the
+76 mm, 12 g ball, while the index and little fingers curl in around it. The
+thumb keeps its rest command. Both modes check that the ball is supported
+solely by opposing contacts from all four fingers. In throw mode, the wrist
+lowers the fingertips while the hand grips the ball, then swings upward as the
+fingers open. The ball must land at least 50 cm forward of its release point,
+in the direction from wrist to fingertips. Omit `--view` to run the physics
+checks without a window.
+
+To watch the stock Allegro hand catch and hold a ball in Isaac Sim, run this
+from `starter/` and open the simulator viewer in Antioch Mission Control:
+
+```bash
+uv run antioch scenario run hand_ball_hold --stream --set live_view=true
+```
+
+The check releases a free 50 mm diameter ball into the curled fingers and
+measures the hold for one simulated second. The viewer then pauses on the
+held pose for 90 seconds so you can inspect it from different angles.

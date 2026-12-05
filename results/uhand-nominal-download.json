@@ -1,0 +1,27 @@
+{
+  "scenario_run_id": "c01278def71746e597fbb0c6e9e3b983",
+  "destination": "../results/uhand-nominal",
+  "files": [
+    {
+      "artifact": "output",
+      "path": "../results/uhand-nominal/output.log",
+      "size_bytes": 22671,
+      "sha256": "1dd60d798be20df1d44daca9fe8225f887abed731f8118c563c882bb83111856",
+      "replaced_size_bytes": null
+    },
+    {
+      "artifact": "telemetry",
+      "path": "../results/uhand-nominal/telemetry.rrd",
+      "size_bytes": 4703,
+      "sha256": "d8fa7252513212fdcca1197b4677ebcee447554e71d95665bf2e8c74626c5c39",
+      "replaced_size_bytes": null
+    },
+    {
+      "artifact": "replay.json",
+      "path": "../results/uhand-nominal/replay.json",
+      "size_bytes": 41646,
+      "sha256": "01ce0af8a9a6e31fcd240bff8e71e7dc1de4f1db662fbc4067a448c02e92f0ea",
+      "replaced_size_bytes": null
+    }
+  ]
+}

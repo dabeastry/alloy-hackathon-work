@@ -39,3 +39,7 @@ data/
 *.pt
 *.pth
 *.safetensors
+
+# Source models for the uHand scenario
+!/sim/uhand/uhand.urdf
+!/sim/uhand/uhand.usd

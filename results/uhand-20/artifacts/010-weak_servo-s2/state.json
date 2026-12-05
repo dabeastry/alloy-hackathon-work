@@ -1,0 +1,107 @@
+{
+  "sdk_version": "0.6.21",
+  "engine_digest": null,
+  "service_image_digests": {
+    "sim": "api.preview.antioch.com/antioch-images-builds@sha256:eede90baa29bd065fea0f84e667e344338a79e1c8932461b753e8e727d0752b0"
+  },
+  "dispatch_workspace_id": null,
+  "revision_id": "rev-e76dda9a0565d58c83e6d0f43ae35066a5b20e748a0271fa3164628fa123c325",
+  "preparation_id": "prep-acb028f92d0ff0e82ea98e0257248f4a3c7e3b1713f7406c389be178465b5fdd",
+  "source_bundle_id": "src-610254dd83356b04b26658deb56768acabf67113802c49ce1894bbf9b41b79ea",
+  "execution_owner": "platform",
+  "project_tree_digest": null,
+  "scenario_run_id": "35103f15fc46460ab77217138d7350f1",
+  "idempotency_key": "da4d718aac2744eb8c51489c2d905d0b:scenario:0",
+  "rerun_of": null,
+  "tenant_id": "org_HnzN6KJUhcYpReO2",
+  "user_id": "auth0|6b12116349fbd73710cb0e66",
+  "project_id": "alloy-36c480c3eabb4682a5c37a4fdd5331fb",
+  "invocation_id": "da4d718aac2744eb8c51489c2d905d0b",
+  "mode": null,
+  "suite_run_id": null,
+  "suite": null,
+  "suite_position": null,
+  "scenario": "uhand_replay",
+  "source_path": "sim/uhand/replay_scenario.py",
+  "case_id": null,
+  "service": null,
+  "capture": false,
+  "livestream": false,
+  "tags": [
+    "replay",
+    "uhand"
+  ],
+  "params": {
+    "check_lift": false,
+    "replay_json": "{\"run_name\":\"010-weak_servo-s2\",\"command_trace\":[{\"t\":0.0,\"angles\":[0,0,0,0,0,0]},{\"t\":0.2,\"angles\":[45,55,50,0,0,0]},{\"t\":0.78,\"angles\":[0,12,0,55,0,0]},{\"t\":1.04,\"angles\":[30,65,0,15,25,0]},{\"t\":1.78,\"angles\":[5,0,35,10,0,0]},{\"t\":2.2,\"angles\":[5,0,35,10,0,0]}],\"fault\":{\"name\":\"weak_servo\",\"params\":{\"finger\":\"index\",\"effort_scale\":0.025}},\"hand_params_override\":{},\"seed\":2,\"record_video\":false}"
+  },
+  "timeout_us": 900000000,
+  "restart_services": [],
+  "queue_deadline_at": 1796447750581293,
+  "target_session_id": null,
+  "source_synced": false,
+  "parallel": 1,
+  "session_id": "ses-2SCA3ZFQ1B31DXE36DFTFD0NHG",
+  "session_epoch_at_start": 1,
+  "region": "us-central",
+  "invocation_directory": null,
+  "service_generation": 1,
+  "process_handle": "ddeb04d1d0b4d2a18d1f6e954ec1f17f8ba163ab00cf470a",
+  "dispatch_key": "f0cc87cdbc152de2435c0ffbc27c0cd20f414b42143c1bee47f474bfb9ba88c8",
+  "exec_request_id": "cdc50c7576d13b12945db4fa092c7818dc33cfc93d496ff38a5ad553ed28ecd8",
+  "claim_expires_at": null,
+  "exec_requested_at": 1796444212079805,
+  "envelope_sha256": "44a031cb5610b2035b17ec59b897d1afbe54c85d6499dabb2f64f4d4d9e114bc",
+  "lease_owner": "rome-launch:eb28bd78afdf4b7aba1287636e53bc92",
+  "wait_condition": null,
+  "cancel_requested_at": null,
+  "failure_kind": null,
+  "phase": "completed",
+  "outcome": "passed",
+  "results": {
+    "checks": [
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "finite five-finger trajectory"
+      }
+    ],
+    "samples": 111
+  },
+  "progress_sequence": 2,
+  "artifacts": {
+    "output": {
+      "filename": "output.log",
+      "content_type": "text/plain; charset=utf-8",
+      "size_bytes": 22671,
+      "sha256": "8b0db95bb1ef752307c0c268169f50ceb62aa3b977d384b0191c0ac2725e8f10",
+      "content_md5": "AzuOSoxqT0BBp64PxRSfVA==",
+      "description": null
+    },
+    "telemetry": {
+      "filename": "35103f15fc46460ab77217138d7350f1.rrd",
+      "content_type": "application/vnd.rerun.rrd",
+      "size_bytes": 4703,
+      "sha256": "d8b2958e08f34f90f001a2f47118db77b8fa93a128dc6693429f0d2592514cc0",
+      "content_md5": "Azdnx7rSl8AlPH2SHtXi2Q==",
+      "description": null
+    },
+    "replay.json": {
+      "filename": "replay.json",
+      "content_type": "application/json",
+      "size_bytes": 75627,
+      "sha256": "ce8c8cf9fcac534e04e6905737229d1c93a848d393b85599c77e6c99ae022dfa",
+      "content_md5": "vOJiwC9R5WCzAAlxSNIz/w==",
+      "description": null
+    }
+  },
+  "artifact_reservations": {},
+  "error": null,
+  "startup_logs": {},
+  "stale_services": [],
+  "queued_at": 1796444150581293,
+  "started_at": 1796444214465243,
+  "completed_at": 1796444238758289,
+  "recorded_at": 1796444238758289,
+  "row_version": 13
+}

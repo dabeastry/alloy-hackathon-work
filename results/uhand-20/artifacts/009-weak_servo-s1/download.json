@@ -1,0 +1,27 @@
+{
+  "scenario_run_id": "92e755a17ea24b4bbfb6e3e9dc05d292",
+  "destination": "/home/poen/Projects/alloy_robotics_hackathon/alloy-hackathon-work/results/uhand-20/artifacts/009-weak_servo-s1",
+  "files": [
+    {
+      "artifact": "output",
+      "path": "/home/poen/Projects/alloy_robotics_hackathon/alloy-hackathon-work/results/uhand-20/artifacts/009-weak_servo-s1/output.log",
+      "size_bytes": 22671,
+      "sha256": "f6af01791e8e3c70431e23623da8bee3fb3972b1de1fe0d425c9865e78b1f1ce",
+      "replaced_size_bytes": null
+    },
+    {
+      "artifact": "telemetry",
+      "path": "/home/poen/Projects/alloy_robotics_hackathon/alloy-hackathon-work/results/uhand-20/artifacts/009-weak_servo-s1/telemetry.rrd",
+      "size_bytes": 4705,
+      "sha256": "bd9a214522853680240bf81b6f8f365292d05ebeb3179f514b2d005226de334e",
+      "replaced_size_bytes": null
+    },
+    {
+      "artifact": "replay.json",
+      "path": "/home/poen/Projects/alloy_robotics_hackathon/alloy-hackathon-work/results/uhand-20/artifacts/009-weak_servo-s1/replay.json",
+      "size_bytes": 75627,
+      "sha256": "bc1b240cee581e8af48b07bcdc7e68a512fcff35eba6892966835104b2b404a8",
+      "replaced_size_bytes": null
+    }
+  ]
+}

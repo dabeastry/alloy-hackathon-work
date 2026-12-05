@@ -1,0 +1,21 @@
+<mujoco model="Ping pong finger">
+  <option timestep="0.001"/>
+  <statistic center="-0.06 0 0.15" extent="0.42"/>
+  <worldbody>
+    <light pos="0 -0.5 0.8"/>
+    <geom name="floor" type="plane" size="1 1 0.01" rgba=".22 .28 .32 1"/>
+    <geom type="box" pos="0 0 .008" size=".04 .03 .008"/>
+    <geom type="capsule" fromto="0 0 .016 0 0 .175" size=".009"/>
+    <body name="finger" mocap="true" pos="0 0 .175">
+      <geom type="capsule" fromto="0 0 0 .063 0 0" size=".006" rgba=".14 .52 .68 1" contype="0" conaffinity="0"/>
+    </body>
+    <body name="tip" mocap="true" pos=".092 0 .175">
+      <geom type="capsule" fromto="-.043 0 0 -.020 0 0" size=".005" rgba=".94 .51 .16 1" contype="0" conaffinity="0"/>
+      <site name="ball_centre" size=".001"/>
+    </body>
+    <body name="ball" pos=".092 0 .175">
+      <freejoint/>
+      <geom type="sphere" size=".020" mass=".0027" rgba=".98 .96 .87 1"/>
+    </body>
+  </worldbody>
+</mujoco>

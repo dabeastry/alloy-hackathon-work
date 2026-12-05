@@ -1,0 +1,107 @@
+{
+  "sdk_version": "0.6.21",
+  "engine_digest": null,
+  "service_image_digests": {
+    "sim": "api.preview.antioch.com/antioch-images-builds@sha256:eede90baa29bd065fea0f84e667e344338a79e1c8932461b753e8e727d0752b0"
+  },
+  "dispatch_workspace_id": null,
+  "revision_id": "rev-e76dda9a0565d58c83e6d0f43ae35066a5b20e748a0271fa3164628fa123c325",
+  "preparation_id": "prep-acb028f92d0ff0e82ea98e0257248f4a3c7e3b1713f7406c389be178465b5fdd",
+  "source_bundle_id": "src-0a27b51e1784898d015d52c45bc8feda7c2457070cc04ad16a99d3cde397cfd0",
+  "execution_owner": "platform",
+  "project_tree_digest": null,
+  "scenario_run_id": "78a194aa8b6b45b297357d995edd28c9",
+  "idempotency_key": "76002df333f240759edbc631581f6308:scenario:0",
+  "rerun_of": null,
+  "tenant_id": "org_HnzN6KJUhcYpReO2",
+  "user_id": "auth0|6b12116349fbd73710cb0e66",
+  "project_id": "alloy-36c480c3eabb4682a5c37a4fdd5331fb",
+  "invocation_id": "76002df333f240759edbc631581f6308",
+  "mode": null,
+  "suite_run_id": null,
+  "suite": null,
+  "suite_position": null,
+  "scenario": "uhand_replay",
+  "source_path": "sim/uhand/replay_scenario.py",
+  "case_id": null,
+  "service": null,
+  "capture": false,
+  "livestream": false,
+  "tags": [
+    "replay",
+    "uhand"
+  ],
+  "params": {
+    "check_lift": false,
+    "replay_json": "{\"run_name\":\"001-none-s1\",\"command_trace\":[{\"t\":0.0,\"angles\":[0,0,0,0,0,0]},{\"t\":0.2,\"angles\":[45,55,50,0,0,0]},{\"t\":0.78,\"angles\":[0,12,0,55,0,0]},{\"t\":1.04,\"angles\":[30,65,0,15,25,0]},{\"t\":1.78,\"angles\":[5,0,35,10,0,0]},{\"t\":2.2,\"angles\":[5,0,35,10,0,0]}],\"fault\":{\"name\":\"none\",\"params\":{}},\"hand_params_override\":{},\"seed\":1,\"record_video\":false}"
+  },
+  "timeout_us": 900000000,
+  "restart_services": [],
+  "queue_deadline_at": 1796446891410106,
+  "target_session_id": null,
+  "source_synced": false,
+  "parallel": 1,
+  "session_id": "ses-2SCA3ZFQ1B31DXE36DFTFD0NHG",
+  "session_epoch_at_start": 1,
+  "region": "us-central",
+  "invocation_directory": null,
+  "service_generation": 1,
+  "process_handle": "96738870807b1077514e6c27bf046855701bfa9d27f54f18",
+  "dispatch_key": "dba7f813f9820985308658b815f9b9881d9490e9e712d26cb2cc5736ce491a13",
+  "exec_request_id": "cb76f29f559d2080713c6d9474066af015235646129f6dd9b9fb577a71a2a597",
+  "claim_expires_at": null,
+  "exec_requested_at": 1796443326338975,
+  "envelope_sha256": "bd5a570585ff47e9aa7e6cd0c3fd730ebe913058cfd3f389027515c9dde74cde",
+  "lease_owner": "rome-launch:05652df96a7145e4af37f83fdb12d5ae",
+  "wait_condition": null,
+  "cancel_requested_at": null,
+  "failure_kind": null,
+  "phase": "completed",
+  "outcome": "passed",
+  "results": {
+    "checks": [
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "finite five-finger trajectory"
+      }
+    ],
+    "samples": 111
+  },
+  "progress_sequence": 2,
+  "artifacts": {
+    "output": {
+      "filename": "output.log",
+      "content_type": "text/plain; charset=utf-8",
+      "size_bytes": 22671,
+      "sha256": "ab5314e03d279366dc15d10863e1440f5c74edbd7f0fbbb5f9a0d6b2496b7de5",
+      "content_md5": "Or/ml/Hqek2flRv+1/4WIg==",
+      "description": null
+    },
+    "telemetry": {
+      "filename": "78a194aa8b6b45b297357d995edd28c9.rrd",
+      "content_type": "application/vnd.rerun.rrd",
+      "size_bytes": 4703,
+      "sha256": "c21da7c10fa3163f87d7e9ec9e368f281ee38256f9b5541910527737becb632d",
+      "content_md5": "E37qAeX8UZw0vMlXM5LmXA==",
+      "description": null
+    },
+    "replay.json": {
+      "filename": "replay.json",
+      "content_type": "application/json",
+      "size_bytes": 75252,
+      "sha256": "4dfca2ca5138b9d55e3e954f15e4ccdb11f4f77bec056bf1e798bb010b987897",
+      "content_md5": "776NWr+OmZlHnVTyzca7rg==",
+      "description": null
+    }
+  },
+  "artifact_reservations": {},
+  "error": null,
+  "startup_logs": {},
+  "stale_services": [],
+  "queued_at": 1796443291410106,
+  "started_at": 1796443333157687,
+  "completed_at": 1796443358079575,
+  "recorded_at": 1796443358079575,
+  "row_version": 13
+}

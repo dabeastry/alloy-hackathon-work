@@ -1,0 +1,112 @@
+{
+  "sdk_version": "0.6.21",
+  "engine_digest": null,
+  "service_image_digests": {
+    "sim": "api.preview.antioch.com/antioch-images-builds@sha256:eede90baa29bd065fea0f84e667e344338a79e1c8932461b753e8e727d0752b0"
+  },
+  "dispatch_workspace_id": null,
+  "revision_id": "rev-e76dda9a0565d58c83e6d0f43ae35066a5b20e748a0271fa3164628fa123c325",
+  "preparation_id": "prep-acb028f92d0ff0e82ea98e0257248f4a3c7e3b1713f7406c389be178465b5fdd",
+  "source_bundle_id": "src-3dafe864c0ae7ecdcda5578b7525d47695d1eabdf8c8bed3fc42564e641d01bb",
+  "execution_owner": "platform",
+  "project_tree_digest": null,
+  "scenario_run_id": "2e87c7ce41794c8a882b3f2ba4ca4713",
+  "idempotency_key": "1267fe62db2944b78bc978f1e1be4c51:scenario:0",
+  "rerun_of": null,
+  "tenant_id": "org_HnzN6KJUhcYpReO2",
+  "user_id": "auth0|6b12116349fbd73710cb0e66",
+  "project_id": "alloy-36c480c3eabb4682a5c37a4fdd5331fb",
+  "invocation_id": "1267fe62db2944b78bc978f1e1be4c51",
+  "mode": null,
+  "suite_run_id": null,
+  "suite": null,
+  "suite_position": null,
+  "scenario": "uhand_live_view",
+  "source_path": "sim/uhand/live_view.py",
+  "case_id": null,
+  "service": null,
+  "capture": false,
+  "livestream": true,
+  "tags": [
+    "uhand",
+    "viewer"
+  ],
+  "params": {
+    "blocked": true,
+    "view_seconds": 240
+  },
+  "timeout_us": 360000000,
+  "restart_services": [],
+  "queue_deadline_at": 1796447825719070,
+  "target_session_id": null,
+  "source_synced": false,
+  "parallel": 1,
+  "session_id": "ses-2SCA3ZFQ1B31DXE36DFTFD0NHG",
+  "session_epoch_at_start": 1,
+  "region": "us-central",
+  "invocation_directory": null,
+  "service_generation": 1,
+  "process_handle": "a06a0e211c8403899b4335e1ef82b1db7235da136c97b45a",
+  "dispatch_key": "9da04d18f5872013760251f8156761bacb0f8cc4290061b5f94344250d1e26c4",
+  "exec_request_id": "0ff4a0e44162ea6979c0113c6c41dbcee3a42460116e2c773f4d5632310f8bb4",
+  "claim_expires_at": null,
+  "exec_requested_at": 1796444284219139,
+  "envelope_sha256": "92ccf711e8a3c57b47fa8d91b3d3f07ab71cc1cfb9fc13e5f0f14c5dce0afe0f",
+  "lease_owner": "rome-launch:314cd80795c34fd5bab7805fd2226256",
+  "wait_condition": null,
+  "cancel_requested_at": null,
+  "failure_kind": null,
+  "phase": "completed",
+  "outcome": "passed",
+  "results": {
+    "fault": {
+      "name": "blocked_finger",
+      "params": {
+        "finger": "index",
+        "stop_angle": 18
+      }
+    },
+    "checks": [
+      {
+        "detail": "",
+        "passed": true,
+        "criterion": "index showed the selected motion"
+      }
+    ],
+    "marker": "green index",
+    "max_index_deg": 18.044437408447266,
+    "commanded_lift_deg": [
+      45,
+      55,
+      50
+    ]
+  },
+  "progress_sequence": 3,
+  "artifacts": {
+    "output": {
+      "filename": "output.log",
+      "content_type": "text/plain; charset=utf-8",
+      "size_bytes": 37560,
+      "sha256": "352195ec6a0714394255afa92621c77197da7240ca4bc1e154dabef509b3e70e",
+      "content_md5": "j99U+CNCOc/w6+g0HZcEHA==",
+      "description": null
+    },
+    "telemetry": {
+      "filename": "2e87c7ce41794c8a882b3f2ba4ca4713.rrd",
+      "content_type": "application/vnd.rerun.rrd",
+      "size_bytes": 4708,
+      "sha256": "e9b19a98730ba3b3a973bd7cc83d211826ceed03c16110fb4cf898d5d1224c7a",
+      "content_md5": "6Hi8fWSJ6J/K7fpQmRzE6Q==",
+      "description": null
+    }
+  },
+  "artifact_reservations": {},
+  "error": null,
+  "startup_logs": {},
+  "stale_services": [],
+  "queued_at": 1796444225719070,
+  "started_at": 1796444287968732,
+  "completed_at": 1796444560092782,
+  "recorded_at": 1796444560092782,
+  "row_version": 14
+}

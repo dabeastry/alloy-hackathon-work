@@ -1,0 +1,34 @@
+{
+  "scenario_run_id": "4fe611f56cca4c24a1154e9a6f7dd411",
+  "destination": "../results/uhand-demo",
+  "files": [
+    {
+      "artifact": "output",
+      "path": "../results/uhand-demo/output.log",
+      "size_bytes": 22960,
+      "sha256": "2547e4cf17ab2443b273e00b11cb63f066c4612a39c8fab266fe0cffe3193dc4",
+      "replaced_size_bytes": null
+    },
+    {
+      "artifact": "telemetry",
+      "path": "../results/uhand-demo/telemetry.rrd",
+      "size_bytes": 4703,
+      "sha256": "f0ceef4c297eec8ff87a00ce5f12de582a20b824c599cd59a7067708a05fe92c",
+      "replaced_size_bytes": null
+    },
+    {
+      "artifact": "camera.png",
+      "path": "../results/uhand-demo/camera.png",
+      "size_bytes": 34215,
+      "sha256": "cc1d5d9ea1dcb2622f52c60e5a22c2f6c592a112bcbbec2481583ff3624d1e51",
+      "replaced_size_bytes": null
+    },
+    {
+      "artifact": "demo.jsonl",
+      "path": "../results/uhand-demo/demo.jsonl",
+      "size_bytes": 68984,
+      "sha256": "1aa2f1c4ccaf99e21802e7a12c36ea35c8d240b12e308f3d029f30adf400acca",
+      "replaced_size_bytes": null
+    }
+  ]
+}

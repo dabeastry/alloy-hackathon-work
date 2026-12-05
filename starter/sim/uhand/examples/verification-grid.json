@@ -1,0 +1,16 @@
+{
+  "max_concurrency": 1,
+  "poll_seconds": 4,
+  "seeds": [1, 2],
+  "hypotheses": [
+    {"name": "none"},
+    {"name": "blocked_finger", "params": {"finger": ["index"], "stop_angle": [18]}},
+    {"name": "unpowered_servo", "params": {"finger": ["index"]}},
+    {"name": "weak_servo", "params": {"finger": ["index"], "effort_scale": [0.005, 0.025]}},
+    {"name": "added_resistance", "params": {"finger": ["index"], "k_spring": [0.12], "extra_damping": [0.012]}},
+    {"name": "dropped_commands", "params": {"finger": ["all"], "rate": [0.86]}},
+    {"name": "latency_increase", "params": {"ms": [180]}},
+    {"name": "wiring_swap", "params": {"ch_a": [0], "ch_b": [3]}},
+    {"name": "camera_shift", "params": {"dx": [0.025], "dyaw": [5]}}
+  ]
+}
