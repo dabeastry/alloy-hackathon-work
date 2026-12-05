@@ -41,3 +41,11 @@ Installed Graphify 0.9.126 using uv tool install with Python 3.12 outside the st
 Next command on recovery is ./prep/preflight.sh from the workspace root. Next user input is the original event brief, rubric, and team task. The researcher/evaluator/reviewer workflow, evidence plan and delivery approval are recorded in README.md.
 
 Rechecked the operator command path from starter: uv run --locked antioch auth whoami verified Alloy Robotics Hackathon and a limit of one parallel session. uv run --locked antioch scenario collect falling_cube returned one run. scenario show retrieved the existing passed run and both checks. To launch a fresh visible simulation, run uv run --locked antioch scenario run falling_cube --stream from starter and open the active session in Mission Control. This verification reused the prior result.
+
+## Repository inventory — 5 December 2026
+
+The official brief and rubric are in `challenge.pdf` (challenge p. 2, submission p. 5, judging p. 6). Build one working tool that addresses a real physical AI or robotics bottleneck. The video round judges Fun, Problem worth solving and Degree of difficulty. Finalists add Live demo, with all four categories weighted equally. Submission closes at 18:30 Sydney time. The PDF requires the submitted work and repo to start on the day. `brief/KICKOFF.md` is the team's partial transcription. No team project choice or additional organizer clarification was found in the checkout.
+
+From the workspace root, `pdftotext -layout challenge.pdf /tmp/alloy-challenge-review.txt` confirmed the brief. `./prep/preflight.sh` first stopped on a read-only uv cache. With `UV_CACHE_DIR=/tmp/alloy-repo-review-uv ./prep/preflight.sh`, the lock check passed and the script stopped because `starter/.venv/bin/pytest` was absent. No tests ran in this checkout. Offline inspection of `results/smoke-final.json` and SHA-256 hashing of the saved artifacts with Python independently confirmed 2/2 checks passed and 2/2 checksums matched for run `6ba5091d0c474565a4a5a80b3e40fd58`. The previous 16/16 test pass is saved in `results/tool-readiness.log`.
+
+Next action once the team chooses its project: record the choice and any organizer clarifications, then run `uv sync --locked` from `starter/` if using the Antioch starter and rerun `./prep/preflight.sh` from the workspace root.
