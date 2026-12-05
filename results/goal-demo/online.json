@@ -1,36 +1,55 @@
 {
-  "run_id": "63d5a836ce60410f9524ac3a49f05d8e",
+  "scenario_run_id": "3ba267d2f5df4ea9ba9974523d327caf",
   "session_id": "ses-3XRAKXTMJB8W8YGW0XGTKSTBAA",
+  "scenario": "goal_show",
+  "phase": "running",
   "livestream": true,
-  "phase_at_check": "running",
+  "started_at": 1796454618506087,
   "params": {
     "view_seconds": 720
   },
-  "viewport": {
+  "results": {
     "fps": 50.0,
-    "seed": 3345644082,
+    "seed": 3404693184,
     "asset": "goal_show.npz",
     "geoms": 44,
-    "frames": 712,
+    "frames": 2382,
     "source": "Scripted virtual placement and arm turn; recorded Antioch free flight",
     "yaw_deg": [
-      -32.57674314703762,
-      33.81409515891082,
-      12.27382633028563
+      -40.19091548834222,
+      30.732675150626935,
+      -21.391146957286868,
+      22.585585534260204,
+      -5.65937472013813,
+      14.067742601636278,
+      -14.14168620393386,
+      4.655661824123145,
+      -32.79724936623575,
+      40.52656332151351
     ],
-    "shot_count": 3,
+    "shot_count": 10,
     "shot_starts": [
       0,
-      238,
-      484
+      246,
+      474,
+      712,
+      958,
+      1186,
+      1424,
+      1670,
+      1898,
+      2136
     ],
     "cloud_run_id": "2228b6d49e0d4604b68a73761554b48a",
     "flight_sha256": "cc49ac49251de2c25e7b0004e8b7696f1827ff0d19e8de0df4c8fe4d5ba83d7f",
     "yaw_range_deg": [
-      -32.57674314703762,
-      33.81409515891082
+      -40.19091548834222,
+      40.52656332151351
     ],
     "playback_speed": 1.0,
     "viewport_ready": true
-  }
+  },
+  "verified_at": "2026-12-05T07:10:53.417557+00:00",
+  "mission_control_url": "https://console.antioch.com/mission-control?watch=ses-3XRAKXTMJB8W8YGW0XGTKSTBAA&pane=sessions&org_id=org_HnzN6KJUhcYpReO2",
+  "loop_seconds": 47.64
 }

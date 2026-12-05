@@ -112,6 +112,12 @@ def render(source, dest, preview=None, max_frames=None):
         (np.arange(0, stop / sample_fps, 1 / FPS) * sample_fps).round().astype(int),
         stop - 1,
     )
+    preview_frame = len(frames) // 2
+    if "shot_crossing" in timeline:
+        # Use a descending ball on its approach to the hoop for the cover image.
+        shot = len(starts) // 2
+        approach = timeline["shot_crossing"][shot] - round(0.1 * sample_fps)
+        preview_frame = int(np.argmin(np.abs(frames - approach)))
     temp = dest.with_suffix(".tmp.mp4")
     args = [
         "ffmpeg",
@@ -210,7 +216,7 @@ def render(source, dest, preview=None, max_frames=None):
             draw.text((30, 16), "Random hoop challenge", font=title, fill="#f3f6f4")
             draw.text(
                 (WIDTH - 30, 23),
-                f"PLACEMENT   {np.searchsorted(starts, i, side='right')} / {len(starts)}",
+                f"PLACEMENT   {shot + 1} / {len(starts)}",
                 font=label,
                 anchor="ra",
                 fill="#b9d2d4",
@@ -236,7 +242,7 @@ def render(source, dest, preview=None, max_frames=None):
                 stroke_width=1,
                 stroke_fill="#26383d",
             )
-            if preview and frame_index == len(frames) // 2:
+            if preview and frame_index == preview_frame:
                 image.save(preview)
             video.stdin.write(image.tobytes())
         video.stdin.close()

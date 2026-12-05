@@ -1,20 +1,27 @@
 {
-  "recording_sha256": "bdd88cb0fd2a62ae6d946987aa173572d343ac415422daa1f4db3451b3b100b5",
-  "seed": 3345644082,
+  "recording_sha256": "3c8acb17f0aac6723f55fbe54978c518357de57937946e0a5694da09bea089d0",
+  "seed": 3404693184,
   "shots": [
     {
       "shot": 1,
-      "turn_deg": -32.577,
+      "turn_deg": -40.191,
+      "start_yaw_deg": 40.527,
+      "yaw_change_deg": -80.717,
+      "reconstructed_goal_xy_m": [
+        -0.1495075710912008,
+        0.11452143325440917
+      ],
       "descending_transit": {
-        "crossing_frame_relative": 22.4432710765968,
-        "centre_offset_mm": 1.2750086539395607e-05,
-        "full_sphere_clearance_mm": 3.6775885319015966
+        "crossing_frame_relative": 22.032574979983337,
+        "centre_offset_mm": 1.4245389988674065e-05,
+        "full_sphere_clearance_mm": 12.56265250929236
       },
       "checks": {
         "goal_dropped": true,
         "goal_settled_before_turn": true,
         "aperture_matches_labeled_goal": true,
         "stationary_base": true,
+        "yaw_continuous_at_cut": true,
         "arm_waited_for_drop": true,
         "arm_turned_before_release": true,
         "yaw_within_range": true,
@@ -27,17 +34,24 @@
     },
     {
       "shot": 2,
-      "turn_deg": 33.814,
+      "turn_deg": 30.733,
+      "start_yaw_deg": -40.191,
+      "yaw_change_deg": 70.924,
+      "reconstructed_goal_xy_m": [
+        -0.33566660231615814,
+        -0.2100337255944174
+      ],
       "descending_transit": {
-        "crossing_frame_relative": 22.032574980396934,
-        "centre_offset_mm": 1.5428828045924687e-05,
-        "full_sphere_clearance_mm": 12.562653748934984
+        "crossing_frame_relative": 21.998259391614642,
+        "centre_offset_mm": 9.891915818086023e-06,
+        "full_sphere_clearance_mm": 1.4944175317981103
       },
       "checks": {
         "goal_dropped": true,
         "goal_settled_before_turn": true,
         "aperture_matches_labeled_goal": true,
         "stationary_base": true,
+        "yaw_continuous_at_cut": true,
         "arm_waited_for_drop": true,
         "arm_turned_before_release": true,
         "yaw_within_range": true,
@@ -50,17 +64,234 @@
     },
     {
       "shot": 3,
-      "turn_deg": 12.274,
+      "turn_deg": -21.391,
+      "start_yaw_deg": 30.733,
+      "yaw_change_deg": -52.124,
+      "reconstructed_goal_xy_m": [
+        -0.3422770155180477,
+        0.12441004350841856
+      ],
       "descending_transit": {
-        "crossing_frame_relative": 21.99825939571889,
-        "centre_offset_mm": 6.997487746210446e-06,
-        "full_sphere_clearance_mm": 1.4944278184778805
+        "crossing_frame_relative": 22.443271085203435,
+        "centre_offset_mm": 1.8492706238920445e-05,
+        "full_sphere_clearance_mm": 3.6775862702210937
       },
       "checks": {
         "goal_dropped": true,
         "goal_settled_before_turn": true,
         "aperture_matches_labeled_goal": true,
         "stationary_base": true,
+        "yaw_continuous_at_cut": true,
+        "arm_waited_for_drop": true,
+        "arm_turned_before_release": true,
+        "yaw_within_range": true,
+        "yaw_matches_recorded_pose": true,
+        "ball_seated_during_turn": true,
+        "ball_rises_after_release": true,
+        "whole_ball_passed_down": true
+      },
+      "passed": true
+    },
+    {
+      "shot": 4,
+      "turn_deg": 22.586,
+      "start_yaw_deg": -21.391,
+      "yaw_change_deg": 43.977,
+      "reconstructed_goal_xy_m": [
+        -0.17022989124348997,
+        -0.08055716349743991
+      ],
+      "descending_transit": {
+        "crossing_frame_relative": 22.032574982960462,
+        "centre_offset_mm": 1.2120096066715608e-05,
+        "full_sphere_clearance_mm": 12.562653188922072
+      },
+      "checks": {
+        "goal_dropped": true,
+        "goal_settled_before_turn": true,
+        "aperture_matches_labeled_goal": true,
+        "stationary_base": true,
+        "yaw_continuous_at_cut": true,
+        "arm_waited_for_drop": true,
+        "arm_turned_before_release": true,
+        "yaw_within_range": true,
+        "yaw_matches_recorded_pose": true,
+        "ball_seated_during_turn": true,
+        "ball_rises_after_release": true,
+        "whole_ball_passed_down": true
+      },
+      "passed": true
+    },
+    {
+      "shot": 5,
+      "turn_deg": -5.659,
+      "start_yaw_deg": 22.586,
+      "yaw_change_deg": -28.245,
+      "reconstructed_goal_xy_m": [
+        -0.39481813054021125,
+        0.03008127103740646
+      ],
+      "descending_transit": {
+        "crossing_frame_relative": 21.99825939537006,
+        "centre_offset_mm": 2.502025435223287e-05,
+        "full_sphere_clearance_mm": 1.494413569976016
+      },
+      "checks": {
+        "goal_dropped": true,
+        "goal_settled_before_turn": true,
+        "aperture_matches_labeled_goal": true,
+        "stationary_base": true,
+        "yaw_continuous_at_cut": true,
+        "arm_waited_for_drop": true,
+        "arm_turned_before_release": true,
+        "yaw_within_range": true,
+        "yaw_matches_recorded_pose": true,
+        "ball_seated_during_turn": true,
+        "ball_rises_after_release": true,
+        "whole_ball_passed_down": true
+      },
+      "passed": true
+    },
+    {
+      "shot": 6,
+      "turn_deg": 14.068,
+      "start_yaw_deg": -5.659,
+      "yaw_change_deg": 19.727,
+      "reconstructed_goal_xy_m": [
+        -0.35096816382661095,
+        -0.09722533617800208
+      ],
+      "descending_transit": {
+        "crossing_frame_relative": 22.44327107695682,
+        "centre_offset_mm": 1.188041086267478e-05,
+        "full_sphere_clearance_mm": 3.6775738727978307
+      },
+      "checks": {
+        "goal_dropped": true,
+        "goal_settled_before_turn": true,
+        "aperture_matches_labeled_goal": true,
+        "stationary_base": true,
+        "yaw_continuous_at_cut": true,
+        "arm_waited_for_drop": true,
+        "arm_turned_before_release": true,
+        "yaw_within_range": true,
+        "yaw_matches_recorded_pose": true,
+        "ball_seated_during_turn": true,
+        "ball_rises_after_release": true,
+        "whole_ball_passed_down": true
+      },
+      "passed": true
+    },
+    {
+      "shot": 7,
+      "turn_deg": -14.142,
+      "start_yaw_deg": 14.068,
+      "yaw_change_deg": -28.209,
+      "reconstructed_goal_xy_m": [
+        -0.1846114666554879,
+        0.037232766789910804
+      ],
+      "descending_transit": {
+        "crossing_frame_relative": 22.032574983167986,
+        "centre_offset_mm": 1.1204505754750266e-05,
+        "full_sphere_clearance_mm": 12.5626539107067
+      },
+      "checks": {
+        "goal_dropped": true,
+        "goal_settled_before_turn": true,
+        "aperture_matches_labeled_goal": true,
+        "stationary_base": true,
+        "yaw_continuous_at_cut": true,
+        "arm_waited_for_drop": true,
+        "arm_turned_before_release": true,
+        "yaw_within_range": true,
+        "yaw_matches_recorded_pose": true,
+        "ball_seated_during_turn": true,
+        "ball_rises_after_release": true,
+        "whole_ball_passed_down": true
+      },
+      "passed": true
+    },
+    {
+      "shot": 8,
+      "turn_deg": 4.656,
+      "start_yaw_deg": -14.142,
+      "yaw_change_deg": 18.797,
+      "reconstructed_goal_xy_m": [
+        -0.3938234604426774,
+        -0.041101198576737566
+      ],
+      "descending_transit": {
+        "crossing_frame_relative": 21.998259391821385,
+        "centre_offset_mm": 3.990125119024972e-06,
+        "full_sphere_clearance_mm": 1.4944394040765745
+      },
+      "checks": {
+        "goal_dropped": true,
+        "goal_settled_before_turn": true,
+        "aperture_matches_labeled_goal": true,
+        "stationary_base": true,
+        "yaw_continuous_at_cut": true,
+        "arm_waited_for_drop": true,
+        "arm_turned_before_release": true,
+        "yaw_within_range": true,
+        "yaw_matches_recorded_pose": true,
+        "ball_seated_during_turn": true,
+        "ball_rises_after_release": true,
+        "whole_ball_passed_down": true
+      },
+      "passed": true
+    },
+    {
+      "shot": 9,
+      "turn_deg": -32.797,
+      "start_yaw_deg": 4.656,
+      "yaw_change_deg": -37.453,
+      "reconstructed_goal_xy_m": [
+        -0.3109135369639666,
+        0.18964224831288573
+      ],
+      "descending_transit": {
+        "crossing_frame_relative": 22.44327108247011,
+        "centre_offset_mm": 8.452037399654811e-06,
+        "full_sphere_clearance_mm": 3.677591901777497
+      },
+      "checks": {
+        "goal_dropped": true,
+        "goal_settled_before_turn": true,
+        "aperture_matches_labeled_goal": true,
+        "stationary_base": true,
+        "yaw_continuous_at_cut": true,
+        "arm_waited_for_drop": true,
+        "arm_turned_before_release": true,
+        "yaw_within_range": true,
+        "yaw_matches_recorded_pose": true,
+        "ball_seated_during_turn": true,
+        "ball_rises_after_release": true,
+        "whole_ball_passed_down": true
+      },
+      "passed": true
+    },
+    {
+      "shot": 10,
+      "turn_deg": 40.527,
+      "start_yaw_deg": -32.797,
+      "yaw_change_deg": 73.324,
+      "reconstructed_goal_xy_m": [
+        -0.13713775668657036,
+        -0.12907714261539177
+      ],
+      "descending_transit": {
+        "crossing_frame_relative": 22.032574974888206,
+        "centre_offset_mm": 1.971370448994153e-05,
+        "full_sphere_clearance_mm": 12.56265312671142
+      },
+      "checks": {
+        "goal_dropped": true,
+        "goal_settled_before_turn": true,
+        "aperture_matches_labeled_goal": true,
+        "stationary_base": true,
+        "yaw_continuous_at_cut": true,
         "arm_waited_for_drop": true,
         "arm_turned_before_release": true,
         "yaw_within_range": true,
@@ -72,6 +303,8 @@
       "passed": true
     }
   ],
-  "distinct_goals": 3,
+  "distinct_goals": 10,
+  "minimum_pairwise_goal_gap_mm": 58.730552041844106,
+  "all_ten_crossings_clear": true,
   "passed": true
 }

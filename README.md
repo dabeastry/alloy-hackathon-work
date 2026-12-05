@@ -2,7 +2,7 @@
 
 ## Random hoop screen recording
 
-[Play the 14-second MP4](results/goal-demo/demo.mp4). In each of three scenes the goal drops and settles, the mounted fingers rotate about the base, and the ball passes through the ring. The demo chooses seeded virtual placements along prerecorded flight paths. The same sequence loops in Mission Control. Each recorded yaw stays within ±45°. The simulation is scripted and uses no reinforcement learning or hardware input. [Independent timing and clearance checks](results/goal-demo/check.json)
+[Play the 48-second MP4](results/goal-demo/demo.mp4). Watch the hoop drop, the arm turn in place and the ping-pong ball pass through. The loop visits ten distinct spots, alternating left and right, then returns to the first. The script places the hoop along three recorded Antioch flights at ten seeded bearings within ±45°. Both the video and Mission Control use the same pose archive. [Independent timing and clearance checks](results/goal-demo/check.json)
 
 Launch the online version from the repository root:
 

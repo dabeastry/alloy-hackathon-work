@@ -103,6 +103,10 @@ def verify(path):
     aperture = float(model.site("opening").size[0])
     thickness = float(model.geom("rim_contact_0").size[2])
     shots = []
+    settled_centres = []
+    starts = a["shot_starts"]
+    if not len(starts) or starts[0] != 0 or np.any(np.diff(starts) <= 0):
+        raise ValueError("Shot start frames must strictly increase from zero")
     for n, start in enumerate(a["shot_starts"]):
         drop, turn, rel, end = (
             int(a[k][n])
@@ -115,6 +119,8 @@ def verify(path):
         if not start < drop <= turn <= rel < end:
             raise ValueError("Invalid shot frame windows")
         hold = rim[drop:end]
+        settled_centres.append(hold[0])
+        previous_yaw = float(arm_yaw[start - 1])
         before = rim[start : drop + 1]
         metrics = transit(ball[rel:end], hold[0], radius, aperture, thickness)
         checks = {
@@ -128,6 +134,7 @@ def verify(path):
             "stationary_base": np.max(np.abs(pedestal[start:end] - pedestal[start]))
             < 0.001
             and np.ptp(np.linalg.norm(arm_xy[start:end], axis=1)) < 0.001,
+            "yaw_continuous_at_cut": abs(float(arm_yaw[start]) - previous_yaw) < 0.1,
             "arm_waited_for_drop": np.ptp(arm_yaw[start : drop + 1]) < 1.0,
             "arm_turned_before_release": abs(arm_yaw[turn] - arm_yaw[drop]) > 1.0
             and np.ptp(arm_yaw[turn : rel + 1]) < 1.0,
@@ -143,18 +150,29 @@ def verify(path):
             {
                 "shot": n + 1,
                 "turn_deg": round(float(arm_yaw[turn]), 3),
+                "start_yaw_deg": round(float(arm_yaw[start]), 3),
+                "yaw_change_deg": round(float(arm_yaw[turn] - arm_yaw[start]), 3),
+                "reconstructed_goal_xy_m": hold[0, :2].tolist(),
                 "descending_transit": metrics,
                 "checks": {k: bool(v) for k, v in checks.items()},
                 "passed": all(checks.values()),
             }
         )
-    distinct = len({tuple(np.round(row[:2], 3)) for row in a["hoop_centres"]})
+    xy = np.asarray(settled_centres)[:, :2]
+    separate = np.linalg.norm(xy[:, None] - xy[None, :], axis=2)
+    np.fill_diagonal(separate, np.inf)
+    distinct = len({tuple(np.round(row, 3)) for row in xy})
+    min_gap_mm = 1000 * float(np.min(separate)) if len(xy) > 1 else 0.0
     return {
         "recording_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "seed": int(a["seed"]),
         "shots": shots,
         "distinct_goals": distinct,
-        "passed": len(shots) >= 3
+        "minimum_pairwise_goal_gap_mm": min_gap_mm,
+        "all_ten_crossings_clear": len(shots) == 10
+        and all(s["checks"]["whole_ball_passed_down"] for s in shots),
+        "passed": len(shots) == 10
+        and min_gap_mm >= 1.0
         and distinct == len(shots)
         and all(s["passed"] for s in shots),
     }

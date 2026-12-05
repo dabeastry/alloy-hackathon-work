@@ -57,12 +57,16 @@ def build(file, output, seed):
         (a["rgba"], [[0.32, 0.40, 0.44, 1.0], [0.94, 0.69, 0.17, 1.0]])
     )
     rng = np.random.default_rng(seed)
-    yaw = np.array([rng.uniform(-42, -25), rng.uniform(25, 42), rng.uniform(-13, 13)])
+    # Sample each sector once. Alternate sides so the audience can see each turn.
+    sectors = np.linspace(-40.5, 40.5, 10) + rng.uniform(-1.5, 1.5, 10)
+    left, right = rng.permutation(sectors[:5]), rng.permutation(sectors[5:])
+    yaw = np.column_stack((left, right)).ravel()
     if rng.integers(2):
         yaw = -yaw
     bank = np.array_split(np.arange(len(p)), a["preset_start_frames"][1:])
+    tracks = np.resize(rng.permutation(len(bank)), len(yaw))
     fps = int(a["fps"])
-    previous = 0.0
+    previous = yaw[-1]
     pos, quat = [], []
     stats = {
         k: []
@@ -76,7 +80,7 @@ def build(file, output, seed):
             "hoop_centres",
         )
     }
-    for degrees, indices in zip(yaw, rng.permutation(len(bank)), strict=True):
+    for degrees, indices in zip(yaw, tracks, strict=True):
         track = bank[indices]
         release = int(np.ceil(a["preset_cloud_release_times_s"][indices] * fps))
         # Place the virtual hoop on a descending recorded arc, then rotate the whole
@@ -149,6 +153,7 @@ def build(file, output, seed):
     a.update(
         stats,
         seed=seed,
+        shot_track_ids=tracks,
         yaw_deg=yaw,
         positions=np.array(pos, np.float32),
         quats=np.array(quat, np.float32),
@@ -162,6 +167,7 @@ def build(file, output, seed):
             {
                 "seed": seed,
                 "frames": len(pos),
+                "placements": len(yaw),
                 "angles_deg": yaw.round(1).tolist(),
                 "seconds": len(pos) / fps,
             }
